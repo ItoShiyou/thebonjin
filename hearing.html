@@ -42,16 +42,23 @@
 
     <section class="hr-done" id="hr-done" hidden tabindex="-1">
       <p class="label en">Thank you</p>
-      <h1>受け付けました。</h1>
+      <h1>受け付けました。<br>このまま、お支払いへ。</h1>
       <p class="hr-done-no">受付番号 <b id="hr-done-no"></b></p>
-      <p>ご回答ありがとうございます。内容を確認して、<span id="hr-done-mail"></span>へ確認のメールをお送りします。</p>
+      <div class="hr-pay-box">
+        <p class="hr-pay-price" id="hr-pay-price"></p>
+        <a class="btn hr-pay-btn" id="hr-pay" href="#" target="_blank" rel="noopener">お支払いへ進む（カード）</a>
+        <p class="hr-small">Stripe の安全なお支払いページに移ります。お支払いの完了で、ご依頼が確定します。<br>同じお支払いのページは、<span id="hr-done-mail"></span> へ自動で届くメールにも書いてあります。</p>
+      </div>
       <ol class="hr-done-flow">
-        <li><span class="en">01</span>確認のメールが届きます（載せる内容や、気になった点の確認）</li>
-        <li><span class="en">02</span>メールに返信して、内容をOKにしてください</li>
-        <li><span class="en">03</span>お支払い（ご案内はメールでお送りします）</li>
-        <li><span class="en">04</span>制作開始。デザインができたら、メールでお見せします（修正は2回まで。1週間お返事がない場合は、確認いただいたものとして印刷・発送に進みます）</li>
+        <li><span class="en">01</span>お支払いを確認したら、制作を始めます</li>
+        <li><span class="en">02</span><b>お支払いから1週間以内に</b>、担当者から最初のデザイン（名刺とページのイメージ）をメールでお送りします。確認したいことがあれば、その前にメールでお聞きします</li>
+        <li><span class="en">03</span>デザインを確認していただき（修正は2回まで）、名刺を郵送・ページを公開します。デザインを送ってから1週間お返事がない場合は、承認いただいたものとして進めます</li>
       </ol>
-      <p class="hr-done-note">ロゴや写真など、送りたい素材があれば、確認のメールへの返信に付けてください。</p>
+      <p class="hr-done-note">自動のメールが届かないときは、迷惑メールのフォルダもご確認ください。<br>ロゴや写真など、送りたい素材があれば、そのメールへの返信に付けてください。</p>
+      <div class="hr-done-copy">
+        <div class="hr-done-copy-h"><p>受付内容の控え</p><button type="button" class="hr-print" onclick="window.print()">印刷・PDFで保存</button></div>
+        <div id="hr-done-sum"></div>
+      </div>
       <p><a href="index.html">トップへ戻る</a></p>
     </section>
   </div>

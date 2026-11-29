@@ -798,3 +798,39 @@ body.legal{background:var(--paper)}
 .legal-doc ol{padding-left:1.4em;margin:6px 0 10px}
 .legal-doc li b,.legal-doc p b{color:var(--ink)}
 .legal-doc section{scroll-margin-top:90px}
+
+/* ヒアリング：サイズの見本・空欄の警告・受付の控え */
+.hr-size{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hr-size i{display:inline-block;border:1.5px solid var(--ink);background:#FFFCF7;flex:none}
+.hr-size i.q{width:44px;height:27px;border-style:dashed;text-align:center;font-style:normal;line-height:24px;font-size:13px;color:var(--body)}
+.hr-size small{display:block;width:100%;margin-left:56px;margin-top:-8px;font-size:12px;color:var(--body)}
+.hr-from.empty{color:#A4442A}
+.hr-done-copy{margin:28px 0;border-top:1px solid var(--ink);padding-top:14px}
+.hr-done-copy-h{display:flex;justify-content:space-between;align-items:center}
+.hr-done-copy-h p{font-family:var(--font-serif);font-weight:700;margin:0}
+.hr-print{font:inherit;font-size:12px;border:1px solid var(--line);background:#FFFCF7;padding:4px 14px;border-radius:999px;cursor:pointer;color:var(--ink-soft)}
+.hr-print:hover{border-color:var(--accent);color:var(--accent)}
+@media print{
+  .site-head,.site-foot,.hr-print,.hr-done-flow,.hr-done-note,.bg{display:none!important}
+  body.hr{background:#fff}.hr-main{padding:0}.hr-sum{break-inside:avoid}
+}
+
+/* 頼み方（トップ・LP共通） */
+.order-band{position:relative;z-index:1}
+.order-lead{margin-top:14px;color:var(--ink-soft);font-size:15px}
+.order-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:960px;margin:40px auto 0;counter-reset:none}
+.order-steps li{background:var(--paper-3);border-top:2px solid var(--accent);padding:22px 22px 20px}
+.order-steps .en{display:block;font-size:30px;color:var(--accent);line-height:1}
+.order-steps b{display:block;font-family:var(--font-serif);font-size:18px;margin:10px 0 6px;letter-spacing:.06em}
+.order-steps li>span:last-child{font-size:13.5px;color:var(--ink-soft);line-height:1.9}
+.order-cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:36px}
+.order-cta .btn{display:flex;flex-direction:column;align-items:center;min-width:240px;padding:14px 28px;line-height:1.5}
+.order-cta .btn small{font-size:12px;opacity:.8;letter-spacing:.06em}
+.btn.btn-sub{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.btn-sub:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:760px){.order-steps{grid-template-columns:minmax(0,1fr)}.order-cta .btn{width:100%}}
+.hr-pay-box{margin:22px 0 8px;padding:22px 22px 18px;background:var(--paper-3);border:1px solid var(--ink);text-align:center}
+.hr-pay-price{font-family:var(--font-serif);font-weight:700;font-size:17px;margin:0 0 12px!important;color:var(--ink)!important}
+.hr-pay-btn{display:block;max-width:360px;margin:0 auto 12px;font-size:16px}
+.hr-pay-box .hr-small{text-align:left;margin:0 auto;max-width:480px}
+@media print{.hr-pay-box{display:none}}

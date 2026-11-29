@@ -13,8 +13,8 @@
   var MIN_ABOUT = 5; // 「好きなもの」「人物像」で、合わせて答えてほしい問いの数
 
   var PLANS = {
-    general: { name: "名刺 × ホームページ", price: "税込7,500円" },
-    student: { name: "学割 名刺＋ホームページ", price: "税込4,980円" }
+    general: { name: "名刺 × ホームページ", price: "税込7,500円", pay: "https://buy.stripe.com/7sYeVffFB9Ax9nide68k800" },
+    student: { name: "学割 名刺＋ホームページ", price: "税込4,980円", pay: "https://buy.stripe.com/cNi00lbplh2Z42Yb5Y8k801" }
   };
 
   var PURPOSES = ["営業・仕事の紹介", "企業や団体との交流", "経営者・起業家としての活動", "個人事業・副業",
@@ -39,7 +39,7 @@
     { k: "name", label: "氏名", from: "name", fixed: true },
     { k: "kana", label: "ふりがな", from: "kana" },
     { k: "roman", label: "ローマ字表記", ph: "例：Hanako Miyazaki" },
-    { k: "org", label: "会社名・屋号・学校名", from: "org" },
+    { k: "org", label: "会社名・屋号・学校名", from: "org", alt: "school" },
     { k: "title", label: "肩書き・役職・学部学年", from: "title" },
     { k: "job", label: "仕事・活動の一言紹介", ph: "例：写真と映像の制作" },
     { k: "tel", label: "電話番号", ph: "例：090-0000-0000", type: "tel" },
@@ -48,6 +48,7 @@
     { k: "web", label: "いまあるホームページ", ph: "https://" },
     { k: "insta", label: "Instagram", ph: "@ から、または URL" },
     { k: "x", label: "X", ph: "@ から、または URL" },
+    { k: "github", label: "GitHub・ポートフォリオ・作品のページ", ph: "例：https://github.com/xxxx", type: "url" },
     { k: "sns", label: "そのほかのSNS（YouTube・TikTok・note・LinkedIn・公式LINE など）", ph: "サービス名と @ や URL" },
     { k: "photo", label: "顔写真", note: "写真は、確認メールへの返信で送ってください" },
     { k: "logo", label: "ロゴ", note: "ロゴは、確認メールへの返信で送ってください" },
@@ -73,7 +74,7 @@
           "<div><dt>かかる時間</dt><dd>このヒアリングは10〜15分ほど。答えにくい問いは飛ばせます</dd></div>" +
           "</dl>" +
           "<p class=\"hr-flow-t\">このあとの流れ</p>" +
-          "<ol class=\"hr-flow\"><li><b>このページで答えて送る</b>10〜15分</li><li><b>確認のメールが届く</b>載せる内容などを確認します</li><li><b>OKなら、お支払い</b>送ってすぐには、お金はかかりません</li><li><b>制作開始</b>デザインをメールでお見せします</li></ol>" }
+          "<ol class=\"hr-flow\"><li><b>このページで答えて送る</b>10〜15分</li><li><b>その場でお支払い</b>送信後の画面と自動メールに、お支払いのページが出ます（カード）</li><li><b>1週間以内に、最初のデザイン</b>担当者からメールでお送りします。確認したいことがあれば、先にメールでお聞きします</li><li><b>確認・修正（2回まで）→ お届け</b>名刺を郵送し、ページを公開します</li></ol>" }
       ]
     },
     {
@@ -187,7 +188,12 @@
       id: "delivery", name: "受け取り", en: "Delivery",
       title: "仕上がりの受け取り。",
       fields: [
-        { type: "info", html: "<dl class=\"hr-spec\"><div><dt>名刺</dt><dd>日本の標準サイズ（91×55mm）・両面カラー・100枚</dd></div><div><dt>ホームページ</dt><dd>スマホ用の1ページ（独自ドメインは含みません）</dd></div><div><dt>お届け</dt><dd>郵送でお届けします。<b>送料込み</b>です（全国どこでも追加料金なし）</dd></div></dl>" },
+        { type: "info", html: "<dl class=\"hr-spec\"><div><dt>名刺</dt><dd>両面カラー・100枚（サイズは下で選べます）</dd></div><div><dt>ホームページ</dt><dd>スマホ用の1ページ（独自ドメインは含みません）</dd></div><div><dt>お届け</dt><dd>郵送でお届けします。<b>送料込み</b>です（全国どこでも追加料金なし）</dd></div></dl>" },
+        { k: "size", type: "radio", label: "名刺のサイズ", req: true, options: [
+          ["日本の標準（91×55mm）", "<span class=\"hr-size\"><i style=\"width:45.5px;height:27.5px\"></i>日本の標準<small>91×55mm・いちばん一般的</small></span>"],
+          ["欧米サイズ（89×51mm）", "<span class=\"hr-size\"><i style=\"width:44.5px;height:25.5px\"></i>欧米サイズ<small>89×51mm・少し小さく細身</small></span>"],
+          ["カードサイズ（85×55mm）", "<span class=\"hr-size\"><i style=\"width:42.5px;height:27.5px\"></i>カードサイズ<small>85×55mm・クレジットカードと同じ</small></span>"],
+          ["おまかせ", "<span class=\"hr-size\"><i class=\"q\">?</i>おまかせ<small>デザインに合わせて決めます</small></span>"]], hint: "どのサイズでも料金は同じです" },
         { k: "dir", type: "radio", label: "名刺の向き", options: ["横型", "縦型", "おまかせ"] },
         { k: "ship_name", label: "送り先のお名前", hint: "お名前と同じなら空欄で" },
         { k: "zip", label: "郵便番号", req: true, ac: "postal-code", ph: "例：880-0000" },
@@ -207,7 +213,7 @@
         { k: "agree", type: "checks", label: "確認", req: true, all: true, options: [
           "名刺に載せる情報（名前・連絡先など）に、まちがいがありません",
           "送る写真やロゴは、自分で使ってよいものです",
-          "このあと確認のメールが届き、OKのあとにお支払い・制作開始になることを確認しました",
+          "送信のあとにお支払いへ進み、お支払いの完了でご依頼が確定することを確認しました",
           "デザインを送ってから1週間お返事がない場合は、承認したものとして修正の回数がなくなり、印刷・発送に進むことを確認しました",
           "お支払いのあとは、お客さまの都合によるキャンセル・返金が原則できないことを確認しました（最初のデザインを送る前のお申し出だけ、決済手数料を引いて返金）",
           "承認したデザインにあった誤り（電話番号の打ち間違いなど）を印刷し直す場合は、有料になることを確認しました",
@@ -290,7 +296,7 @@
         h = head + "<div class=\"hr-card\">" + CARD.map(function (c) {
           var on = !!state["card_on_" + c.k];
           var body = "";
-          if (c.from) body = "<p class=\"hr-from\" data-from=\"" + c.from + "\"></p>";
+          if (c.from) body = "<p class=\"hr-from\" data-from=\"" + c.from + "\"" + (c.alt ? " data-alt=\"" + c.alt + "\"" : "") + "></p>";
           else if (c.note) body = "<p class=\"hr-hint\">" + esc(c.note) + "</p>";
           else body = "<input type=\"" + (c.type || "text") + "\" data-k=\"card_val_" + c.k + "\" value=\"" + esc(state["card_val_" + c.k]) + "\" placeholder=\"" + esc(c.ph || "") + "\" aria-label=\"" + esc(c.label) + "\">";
           var pri = c.fixed ? "" : "<select data-k=\"card_pri_" + c.k + "\" aria-label=\"" + esc(c.label) + "の優先度\">" + PRI.map(function (p) {
@@ -354,8 +360,9 @@
       }).join("") : "<p class=\"hr-hint\">上で選ぶと、ここに出てきます。</p>";
     });
     document.querySelectorAll(".hr-from").forEach(function (p) {
-      var v = state[p.getAttribute("data-from")];
-      p.textContent = v ? "＝ " + v + "（基本情報の答え）" : "基本情報で入力した内容を使います";
+      var v = state[p.getAttribute("data-from")] || (p.getAttribute("data-alt") && state[p.getAttribute("data-alt")]);
+      p.textContent = v ? "＝ " + v + "（基本情報の答え）" : "基本情報のこの欄が空です。「基本情報」に戻って入力してください";
+      p.classList.toggle("empty", !v);
     });
     document.querySelectorAll(".hr-card-row").forEach(function (row) {
       var cb = row.querySelector("input[type=checkbox]");
@@ -426,6 +433,11 @@
       if (f.min && (v || []).length < f.min) return mark(f.k, f.min + "個以上えらんでください（いま " + (v || []).length + " 個）");
       if (f.all && (v || []).length < f.options.length) return mark(f.k, "すべてにチェックを入れてください");
     });
+    if (s.id === "card") {
+      var miss = CARD.filter(function (c) { return c.from && state["card_on_" + c.k] && !(state[c.from] || (c.alt && state[c.alt])); })
+        .map(function (c) { return c.label; });
+      if (miss.length) mark("card", "「" + miss.join("」「") + "」は基本情報が空欄です。基本情報に戻って入力するか、チェックを外してください");
+    }
     if (s.id === "person" && aboutCount() < MIN_ABOUT) {
       var box = document.querySelector(".hr-step[data-i=\"" + i + "\"] .hr-about-count");
       box.classList.add("bad");
@@ -469,7 +481,7 @@
         if (f.type === "card") {
           CARD.forEach(function (c) {
             if (!state["card_on_" + c.k]) return;
-            var val = c.from ? (state[c.from] || "") : (c.note ? "あり（素材はメールで）" : (state["card_val_" + c.k] || "（未入力）"));
+            var val = c.from ? (state[c.from] || (c.alt && state[c.alt]) || "（基本情報が空欄）") : (c.note ? "あり（素材はメールで）" : (state["card_val_" + c.k] || "（未入力）"));
             var pri = c.fixed ? "必ず載せる" : PRI.filter(function (p) { return p[0] === (state["card_pri_" + c.k] || "must"); })[0][1];
             rows.push(["名刺：" + c.label, val + "　［" + pri + "］"]);
           });
@@ -510,6 +522,11 @@
     }).join("\n\n");
   }
 
+  function payUrl(no) {
+    var plan = PLANS[state.plan] || PLANS.general;
+    return plan.pay + "?client_reference_id=" + encodeURIComponent(no);
+  }
+
   function send() {
     if (document.querySelector("[name=_honey]").value) return;
     var btn = $("hr-next");
@@ -532,7 +549,27 @@
     data._subject = "【ヒアリング " + no + "】" + plan.name + "｜" + (state.name || "お名前なし") + " さま";
     data._template = "table";
     data._captcha = "false";
-    if (state.email) data._replyto = state.email;
+    if (state.email) {
+      data._replyto = state.email;
+      data.email = state.email; // FormSubmit の自動返信（_autoresponse）はこの欄の宛先に届く
+      data._autoresponse = (state.name || "") + " さま\n\n" +
+        "THE BONJIN です。名刺 × ホームページのヒアリングを受け付けました。\n\n" +
+        "受付番号：" + no + "\n" +
+        "プラン：" + plan.name + "（" + plan.price + "）\n\n" +
+        "■ お支払い（カード）\n" +
+        "下のページからお支払いください。お支払いの完了で、ご依頼が確定します。\n" +
+        payUrl(no) + "\n\n" +
+        "■ このあとの流れ\n" +
+        "1. お支払いを確認したら、制作を始めます\n" +
+        "2. お支払いから1週間以内に、担当者から最初のデザイン（名刺とページのイメージ）をメールでお送りします\n" +
+        "   確認したいことがあれば、その前にメールでお聞きします\n" +
+        "3. デザインを確認していただき（修正は2回まで）、名刺を郵送・ページを公開します\n\n" +
+        "※ お支払い後のキャンセル・返金は、原則お受けできません（最初のデザインをお送りする前のお申し出に限り、決済手数料を差し引いて返金します）。\n" +
+        "※ デザインをお送りしてから1週間お返事がない場合は、承認いただいたものとして印刷・発送に進みます。\n\n" +
+        "このメールは自動でお送りしています。ご質問は、このメールにそのまま返信してください。\n" +
+        "利用規約：https://itoshiyou.github.io/thebonjin/terms.html\n\n" +
+        "THE BONJIN（ザ・ボンジン）\nhttps://itoshiyou.github.io/thebonjin/";
+    }
 
     btn.disabled = true; btn.textContent = "送信しています…";
     var err = $("hr-send-err");
@@ -555,6 +592,12 @@
       $("hr-resume").hidden = true;
       $("hr-done-no").textContent = no;
       $("hr-done-mail").textContent = state.email || "ご入力のメールアドレス";
+      $("hr-pay").href = payUrl(no);
+      $("hr-pay-price").textContent = plan.name + "　" + plan.price;
+      $("hr-done-sum").innerHTML = collect().filter(function (g) { return STEPS[g.i].id !== "confirm"; }).map(function (g) {
+        return "<div class=\"hr-sum\"><div class=\"hr-sum-h\"><p>" + esc(g.name) + "</p></div><dl>" +
+          g.rows.map(function (rw) { return "<div><dt>" + esc(rw[0]) + "</dt><dd>" + esc(rw[1]).replace(/\n/g, "<br>") + "</dd></div>"; }).join("") + "</dl></div>";
+      }).join("");
       $("hr-done").hidden = false;
       window.scrollTo({ top: 0, behavior: "instant" });
       $("hr-done").focus();
