@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>デザインQR — 色・ドットの形・真ん中の絵文字やロゴを選べるQRコード作成｜BONJIN TOOLS</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="description" content="色、ドットの形（丸・角丸・四角）、角の目の形、真ん中の絵文字やロゴを選んで、デザインしたQRコードを作れる無料ツール。URL・文章・Wi-Fi に対応。見出し付きのカードとしてPNGで保存、印刷用にSVGも。登録なし・ブラウザの中だけで作ります。">
+<link rel="canonical" href="https://itoshiyou.github.io/thebonjin/tools/qr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THE BONJIN">
+<meta property="og:title" content="デザインQR — 色・ドットの形・真ん中の絵文字やロゴを選べるQRコード作成｜BONJIN TOOLS">
+<meta property="og:description" content="色、ドットの形（丸・角丸・四角）、角の目の形、真ん中の絵文字やロゴを選んで、デザインしたQRコードを作れる無料ツール。URL・文章・Wi-Fi に対応。見出し付きのカードとしてPNGで保存、印刷用にSVGも。登録なし・ブラウザの中だけで作ります。">
+<meta property="og:url" content="https://itoshiyou.github.io/thebonjin/tools/qr/">
+<meta property="og:image" content="https://itoshiyou.github.io/thebonjin/tools/og/qr.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<style>.qr-warn{color:var(--shu);font-size:12.5px}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://itoshiyou.github.io/thebonjin/tools/qr/#app","name":"デザインQR","url":"https://itoshiyou.github.io/thebonjin/tools/qr/","description":"色、ドットの形（丸・角丸・四角）、角の目の形、真ん中の絵文字やロゴを選んで、デザインしたQRコードを作れる無料ツール。URL・文章・Wi-Fi に対応。見出し付きのカードとしてPNGで保存、印刷用にSVGも。登録なし・ブラウザの中だけで作ります。","applicationCategory":"MultimediaApplication","operatingSystem":"ブラウザ（Windows・Mac・iPhone・Android）","isAccessibleForFree":true,"inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"provider":{"@id":"https://itoshiyou.github.io/thebonjin/#org"}},{"@type":"WebPage","@id":"https://itoshiyou.github.io/thebonjin/tools/qr/#webpage","url":"https://itoshiyou.github.io/thebonjin/tools/qr/","name":"デザインQR — 色・ドットの形・真ん中の絵文字やロゴを選べるQRコード作成｜BONJIN TOOLS","description":"色、ドットの形（丸・角丸・四角）、角の目の形、真ん中の絵文字やロゴを選んで、デザインしたQRコードを作れる無料ツール。URL・文章・Wi-Fi に対応。見出し付きのカードとしてPNGで保存、印刷用にSVGも。登録なし・ブラウザの中だけで作ります。","inLanguage":"ja","isPartOf":{"@id":"https://itoshiyou.github.io/thebonjin/#website"},"about":{"@id":"https://itoshiyou.github.io/thebonjin/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"THE BONJIN","item":"https://itoshiyou.github.io/thebonjin/"},{"@type":"ListItem","position":2,"name":"デザインQR","item":"https://itoshiyou.github.io/thebonjin/tools/qr/"}]}]}</script>
+</head>
+<body>
+<header class="bt-head"><div class="wrap"><a class="bt-logo" href="../">BONJIN<b>TOOLS</b></a><nav><a href="../">ツール一覧</a><a class="wide" href="../../">THE BONJIN</a></nav></div></header>
+<main class="wrap">
+  <div class="bt-title">
+    <p class="bt-no">№ 02 — DESIGN QR</p>
+    <h1>デザインQR</h1>
+    <p class="bt-lead">色と形を選んで、カードにして保存。</p>
+  </div>
+  <section class="bt-tool">
+    <div class="bt-stage"><canvas id="cv"></canvas></div>
+    <div class="bt-panel">
+      <div class="bt-field"><span class="bt-label">中身</span>
+        <div class="chips" id="kind"><button data-v="url" aria-pressed="true">URL・文章</button><button data-v="wifi">Wi-Fi</button></div></div>
+      <div class="bt-field" id="urlField"><textarea id="text" rows="2" style="min-height:64px">https://itoshiyou.github.io/thebonjin/tools/</textarea></div>
+      <div id="wifiField" hidden class="bt-panel" style="gap:10px">
+        <div class="bt-field"><label for="ssid">ネットワーク名（SSID）</label><input id="ssid" type="text" autocomplete="off"></div>
+        <div class="bt-field"><label for="wpass">パスワード</label><input id="wpass" type="text" autocomplete="off" spellcheck="false"></div>
+      </div>
+      <div class="bt-field"><span class="bt-label">色</span>
+        <div class="chips" id="preset"><button data-v="#3A2E24,#F3ECDF" aria-pressed="true">墨 × 紙</button><button data-v="#B8432F,#FFFFFF">朱 × 白</button><button data-v="#1F3A5F,#EEF3F8">紺 × 空</button><button data-v="#2F5D3A,#F1F5EC">森 × 若葉</button><button data-v="#111111,#FFFFFF">黒 × 白</button></div>
+        <div class="bt-row" style="font-size:13px">点 <input type="color" id="fg" value="#3A2E24"> 背景 <input type="color" id="bgc" value="#F3ECDF"></div>
+        <span class="qr-warn" id="warn" hidden>点の色が背景より明るいと、読み取れない端末があります。</span></div>
+      <div class="bt-field"><span class="bt-label">点の形</span>
+        <div class="chips" id="dot"><button data-v="round" aria-pressed="true">丸</button><button data-v="soft">つながる角丸</button><button data-v="square">四角</button><button data-v="diamond">ひし形</button></div></div>
+      <div class="bt-field"><span class="bt-label">角の目</span>
+        <div class="chips" id="eye"><button data-v="soft" aria-pressed="true">角丸</button><button data-v="circle">丸</button><button data-v="square">四角</button><button data-v="leaf">葉っぱ</button></div></div>
+      <div class="bt-field"><span class="bt-label">真ん中</span>
+        <div class="chips" id="center"><button data-v="none" aria-pressed="true">なし</button><button data-v="emoji">絵文字・文字</button><button data-v="image">画像</button></div>
+        <input id="emoji" type="text" value="☕" maxlength="4" hidden style="width:7em">
+        <label class="bt-file" id="logoDrop" hidden style="padding:10px"><input type="file" accept="image/*"><span>ロゴの画像を選ぶ</span></label></div>
+      <div class="bt-field"><span class="bt-label">カード</span>
+        <div class="chips" id="card"><button data-v="card" aria-pressed="true">見出し付き</button><button data-v="plain">QRだけ</button></div></div>
+      <div class="bt-field" id="titleField"><label for="title">見出し</label><input id="title" type="text" value="BONJIN TOOLS" maxlength="24">
+        <label for="sub" style="margin-top:6px">下の一言</label><input id="sub" type="text" value="スキャンしてね" maxlength="30"></div>
+      <div class="bt-out"><button class="btn" id="save" type="button">PNGで保存</button><button class="btn ghost" id="share" type="button">共有</button><button class="btn ghost" id="svg" type="button">SVG（印刷用）</button></div>
+      <p class="bt-note" id="info"></p>
+    </div>
+  </section>
+</main>
+<footer class="bt-foot"><div class="wrap"><h2>BONJIN TOOLS</h2><ul class="bt-others" id="bt-others"></ul>
+  <div class="bt-credit"><a href="../../">THE BONJIN</a><span class="en">© 2026 THE BONJIN</span></div></div></footer>
+<script src="../bt.js"></script>
+<script src="qr.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

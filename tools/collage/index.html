@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>写真コラージュ — 何枚かの写真を1枚にまとめる｜BONJIN TOOLS</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="description" content="2〜9枚の写真を選ぶと、きれいに並べて1枚の画像にまとめる無料ツール。並べ方、すき間、角の丸み、背景の色、正方形・4:5・9:16 を選べます。登録なし、写真はどこにも送られません。">
+<link rel="canonical" href="https://itoshiyou.github.io/thebonjin/tools/collage/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THE BONJIN">
+<meta property="og:title" content="写真コラージュ — 何枚かの写真を1枚にまとめる｜BONJIN TOOLS">
+<meta property="og:description" content="2〜9枚の写真を選ぶと、きれいに並べて1枚の画像にまとめる無料ツール。並べ方、すき間、角の丸み、背景の色、正方形・4:5・9:16 を選べます。登録なし、写真はどこにも送られません。">
+<meta property="og:url" content="https://itoshiyou.github.io/thebonjin/tools/collage/">
+<meta property="og:image" content="https://itoshiyou.github.io/thebonjin/tools/og/collage.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<style>
+  #cv{cursor:pointer;touch-action:manipulation}
+  .cl-thumbs{display:flex;flex-wrap:wrap;gap:6px}
+  .cl-thumbs div{position:relative;width:54px;height:54px;border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+  .cl-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+  .cl-thumbs button{position:absolute;top:1px;right:1px;width:18px;height:18px;border-radius:50%;border:0;background:rgba(58,46,36,.8);color:#fff;font-size:11px;line-height:18px;cursor:pointer;padding:0}
+  .cl-layouts{display:flex;flex-wrap:wrap;gap:6px}
+  .cl-layouts button{width:46px;height:46px;padding:4px;border:1px solid var(--line);background:var(--paper-3);border-radius:3px;cursor:pointer}
+  .cl-layouts button[aria-pressed=true]{border-color:var(--ink);outline:1.5px solid var(--ink)}
+  .cl-layouts svg{width:100%;height:100%;display:block}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://itoshiyou.github.io/thebonjin/tools/collage/#app","name":"写真コラージュ","url":"https://itoshiyou.github.io/thebonjin/tools/collage/","description":"2〜9枚の写真を選ぶと、きれいに並べて1枚の画像にまとめる無料ツール。並べ方、すき間、角の丸み、背景の色、正方形・4:5・9:16 を選べます。登録なし、写真はどこにも送られません。","applicationCategory":"MultimediaApplication","operatingSystem":"ブラウザ（Windows・Mac・iPhone・Android）","isAccessibleForFree":true,"inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"provider":{"@id":"https://itoshiyou.github.io/thebonjin/#org"}},{"@type":"WebPage","@id":"https://itoshiyou.github.io/thebonjin/tools/collage/#webpage","url":"https://itoshiyou.github.io/thebonjin/tools/collage/","name":"写真コラージュ — 何枚かの写真を1枚にまとめる｜BONJIN TOOLS","description":"2〜9枚の写真を選ぶと、きれいに並べて1枚の画像にまとめる無料ツール。並べ方、すき間、角の丸み、背景の色、正方形・4:5・9:16 を選べます。登録なし、写真はどこにも送られません。","inLanguage":"ja","isPartOf":{"@id":"https://itoshiyou.github.io/thebonjin/#website"},"about":{"@id":"https://itoshiyou.github.io/thebonjin/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"THE BONJIN","item":"https://itoshiyou.github.io/thebonjin/"},{"@type":"ListItem","position":2,"name":"写真コラージュ","item":"https://itoshiyou.github.io/thebonjin/tools/collage/"}]}]}</script>
+</head>
+<body>
+<header class="bt-head"><div class="wrap"><a class="bt-logo" href="../">BONJIN<b>TOOLS</b></a><nav><a href="../">ツール一覧</a><a class="wide" href="../../">THE BONJIN</a></nav></div></header>
+<main class="wrap">
+  <div class="bt-title">
+    <p class="bt-no">№ 03 — COLLAGE</p>
+    <h1>写真コラージュ</h1>
+    <p class="bt-lead">何枚か選んで、1枚に。写真を2つ続けてタップすると、場所を入れ替えられます。</p>
+  </div>
+  <section class="bt-tool">
+    <div class="bt-stage"><div class="bt-empty" id="empty">写真を2〜9枚選ぶと、ここに並びます</div><canvas id="cv" hidden></canvas></div>
+    <div class="bt-panel">
+      <label class="bt-file" id="drop"><input type="file" accept="image/*" multiple><span>写真を選ぶ（何枚でも・最大9枚）</span></label>
+      <div id="samples"></div>
+      <div class="cl-thumbs" id="thumbs"></div>
+      <div class="bt-field"><span class="bt-label">並べ方</span><div class="cl-layouts" id="layouts"></div></div>
+      <div class="bt-field"><span class="bt-label">形</span>
+        <div class="chips" id="ratio"><button data-v="1" aria-pressed="true">正方形</button><button data-v="1.25">4:5</button><button data-v="1.7778">9:16</button><button data-v="0.5625">16:9</button></div></div>
+      <div class="bt-field"><label for="gap">すき間</label><input id="gap" type="range" min="0" max="60" value="18"></div>
+      <div class="bt-field"><label for="radius">角の丸み</label><input id="radius" type="range" min="0" max="80" value="10"></div>
+      <div class="bt-field"><span class="bt-label">背景の色</span>
+        <div class="chips" id="bg"><button data-v="#FBF8F1" aria-pressed="true">白</button><button data-v="#EADFCB">生成り</button><button data-v="#F6D9D3">さくら</button><button data-v="#D9E3EC">そら</button><button data-v="#26211C">墨</button></div></div>
+      <div class="bt-field"><span class="bt-label">色味</span>
+        <div class="chips" id="tone"><button data-v="none" aria-pressed="true">そのまま</button><button data-v="film">フィルム</button><button data-v="sepia">セピア</button><button data-v="mono">モノクロ</button></div></div>
+      <div class="bt-out"><button class="btn" id="save" type="button" disabled>保存</button><button class="btn ghost" id="share" type="button" disabled>共有</button></div>
+    </div>
+  </section>
+</main>
+<footer class="bt-foot"><div class="wrap"><h2>BONJIN TOOLS</h2><ul class="bt-others" id="bt-others"></ul>
+  <div class="bt-credit"><a href="../../">THE BONJIN</a><span class="en">© 2026 THE BONJIN</span></div></div></footer>
+<script src="../bt.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

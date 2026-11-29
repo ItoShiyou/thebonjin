@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>年賀状とカレンダー — 2027年 未年の年賀状と、写真入りカレンダーを作る｜BONJIN TOOLS</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="description" content="2027年（令和9年・未年）の年賀状を、ひつじの絵や写真入りで作れる無料ツール。祝日入りの写真カレンダー（1か月・1年）も作れます。はがきサイズ、SNS用の正方形、スマホの壁紙に対応。登録なし・写真はどこにも送られません。">
+<link rel="canonical" href="https://itoshiyou.github.io/thebonjin/tools/nenga/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THE BONJIN">
+<meta property="og:title" content="年賀状とカレンダー — 2027年 未年の年賀状と、写真入りカレンダーを作る｜BONJIN TOOLS">
+<meta property="og:description" content="2027年（令和9年・未年）の年賀状を、ひつじの絵や写真入りで作れる無料ツール。祝日入りの写真カレンダー（1か月・1年）も作れます。はがきサイズ、SNS用の正方形、スマホの壁紙に対応。登録なし・写真はどこにも送られません。">
+<meta property="og:url" content="https://itoshiyou.github.io/thebonjin/tools/nenga/">
+<meta property="og:image" content="https://itoshiyou.github.io/thebonjin/tools/og/nenga.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Shippori+Mincho:wght@500;600;700;800&family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://itoshiyou.github.io/thebonjin/tools/nenga/#app","name":"年賀状とカレンダー","url":"https://itoshiyou.github.io/thebonjin/tools/nenga/","description":"2027年（令和9年・未年）の年賀状を、ひつじの絵や写真入りで作れる無料ツール。祝日入りの写真カレンダー（1か月・1年）も作れます。はがきサイズ、SNS用の正方形、スマホの壁紙に対応。登録なし・写真はどこにも送られません。","applicationCategory":"MultimediaApplication","operatingSystem":"ブラウザ（Windows・Mac・iPhone・Android）","isAccessibleForFree":true,"inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"provider":{"@id":"https://itoshiyou.github.io/thebonjin/#org"}},{"@type":"WebPage","@id":"https://itoshiyou.github.io/thebonjin/tools/nenga/#webpage","url":"https://itoshiyou.github.io/thebonjin/tools/nenga/","name":"年賀状とカレンダー — 2027年 未年の年賀状と、写真入りカレンダーを作る｜BONJIN TOOLS","description":"2027年（令和9年・未年）の年賀状を、ひつじの絵や写真入りで作れる無料ツール。祝日入りの写真カレンダー（1か月・1年）も作れます。はがきサイズ、SNS用の正方形、スマホの壁紙に対応。登録なし・写真はどこにも送られません。","inLanguage":"ja","isPartOf":{"@id":"https://itoshiyou.github.io/thebonjin/#website"},"about":{"@id":"https://itoshiyou.github.io/thebonjin/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"THE BONJIN","item":"https://itoshiyou.github.io/thebonjin/"},{"@type":"ListItem","position":2,"name":"年賀状とカレンダー","item":"https://itoshiyou.github.io/thebonjin/tools/nenga/"}]}]}</script>
+</head>
+<body>
+<header class="bt-head"><div class="wrap"><a class="bt-logo" href="../">BONJIN<b>TOOLS</b></a><nav><a href="../">ツール一覧</a><a class="wide" href="../../">THE BONJIN</a></nav></div></header>
+<main class="wrap">
+  <div class="bt-title">
+    <p class="bt-no">№ 07 — NEW YEAR &amp; CALENDAR</p>
+    <h1>年賀状とカレンダー</h1>
+    <p class="bt-lead">2027年は、未（ひつじ）年。カレンダーには祝日も入ります。</p>
+  </div>
+  <div class="chips" id="mode" style="margin-bottom:18px"><button data-v="nenga" aria-pressed="true">年賀状</button><button data-v="cal">カレンダー</button></div>
+  <section class="bt-tool">
+    <div class="bt-stage"><canvas id="cv"></canvas></div>
+    <div class="bt-panel">
+      <!-- 年賀状 -->
+      <div id="nengaPanel" class="bt-panel">
+        <div class="bt-field"><span class="bt-label">デザイン</span>
+          <div class="chips" id="tpl"><button data-v="kinga" aria-pressed="true">謹賀新年</button><button data-v="hny">HAPPY NEW YEAR</button><button data-v="ichiji">一文字「未」</button><button data-v="photo">写真入り</button></div></div>
+        <div class="bt-field"><span class="bt-label">色</span>
+          <div class="chips" id="theme"><button data-v="paper" aria-pressed="true">生成り</button><button data-v="kohaku">紅白</button><button data-v="night">夜</button><button data-v="sakura">さくら</button></div></div>
+        <div class="bt-field"><span class="bt-label">大きさ</span>
+          <div class="chips" id="nsize"><button data-v="hagaki" aria-pressed="true">はがき</button><button data-v="square">正方形（SNS）</button><button data-v="story">縦長（ストーリーズ）</button></div></div>
+        <label class="bt-file" id="nDrop"><input type="file" accept="image/*"><span id="nDropText">写真を選ぶ（写真入りのとき）</span></label>
+        <div id="nSamples"></div>
+        <div class="bt-field"><label for="msg">ひとこと</label><textarea id="msg" rows="3" style="min-height:80px">旧年中は大変お世話になりました
+本年もどうぞよろしくお願いいたします</textarea></div>
+        <div class="bt-field"><label for="from">差出人</label><input id="from" type="text" value="凡人 太郎" maxlength="30"></div>
+      </div>
+      <!-- カレンダー -->
+      <div id="calPanel" class="bt-panel" hidden>
+        <div class="bt-row"><div class="bt-field" style="flex:1"><label for="year">年</label><select id="year"></select></div>
+          <div class="bt-field" style="flex:1"><label for="month">月</label><select id="month"></select></div></div>
+        <div class="bt-field"><span class="bt-label">期間</span>
+          <div class="chips" id="span"><button data-v="1" aria-pressed="true">1か月</button><button data-v="12">1年（12か月を1枚に）</button></div></div>
+        <div class="bt-field"><span class="bt-label">大きさ</span>
+          <div class="chips" id="csize"><button data-v="a4" aria-pressed="true">A4 縦（印刷）</button><button data-v="phone">スマホの壁紙</button><button data-v="square">正方形</button><button data-v="desk">横長（PCの壁紙）</button></div></div>
+        <div class="bt-field"><span class="bt-label">週のはじまり</span>
+          <div class="chips" id="wk"><button data-v="0" aria-pressed="true">日曜</button><button data-v="1">月曜</button></div></div>
+        <div class="bt-field"><span class="bt-label">色</span>
+          <div class="chips" id="ctheme"><button data-v="paper" aria-pressed="true">生成り</button><button data-v="white">白</button><button data-v="night">墨</button></div></div>
+        <label class="bt-file" id="cDrop"><input type="file" accept="image/*"><span id="cDropText">上に入れる写真を選ぶ</span></label>
+        <div id="cSamples"></div>
+        <div class="bt-field"><label for="ctitle">ひとこと（なくても可）</label><input id="ctitle" type="text" maxlength="30" placeholder="例：今月の目標は、早起き"></div>
+        <label class="bt-row" style="font-size:14px"><input type="checkbox" id="holName" checked> 祝日の名前を入れる</label>
+      </div>
+      <div class="bt-out"><button class="btn" id="save" type="button">保存</button><button class="btn ghost" id="share" type="button">共有</button></div>
+      <p class="bt-note" id="note"></p>
+    </div>
+  </section>
+</main>
+<footer class="bt-foot"><div class="wrap"><h2>BONJIN TOOLS</h2><ul class="bt-others" id="bt-others"></ul>
+  <div class="bt-credit"><a href="../../">THE BONJIN</a><span class="en">© 2026 THE BONJIN</span></div></div></footer>
+<script src="../bt.js"></script>
+<script src="holidays.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

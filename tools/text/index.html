@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>テキスト整形 — 全角半角の変換・空白と改行の掃除・ひらがなカタカナ変換｜BONJIN TOOLS</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="description" content="英数字・カタカナ・記号の全角と半角の変換、スペースや空行の削除、改行をつなげる、重複行の削除と並べ替え、ひらがなとカタカナの変換を、まとめて一度にできる無料ツール。登録なし・入れた文章はどこにも送られません。">
+<link rel="canonical" href="https://itoshiyou.github.io/thebonjin/tools/text/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THE BONJIN">
+<meta property="og:title" content="テキスト整形 — 全角半角の変換・空白と改行の掃除・ひらがなカタカナ変換｜BONJIN TOOLS">
+<meta property="og:description" content="英数字・カタカナ・記号の全角と半角の変換、スペースや空行の削除、改行をつなげる、重複行の削除と並べ替え、ひらがなとカタカナの変換を、まとめて一度にできる無料ツール。登録なし・入れた文章はどこにも送られません。">
+<meta property="og:url" content="https://itoshiyou.github.io/thebonjin/tools/text/">
+<meta property="og:image" content="https://itoshiyou.github.io/thebonjin/tools/og/text.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<style>
+  .tx{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-bottom:20px}
+  @media(max-width:760px){.tx{grid-template-columns:1fr}}
+  .tx textarea{min-height:260px;font-size:15px}
+  .tx-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font-size:12.5px;color:var(--ink-soft)}
+  .tx-ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px 24px;border-top:1px solid var(--line);padding:22px 0 10px}
+  .tx-ops label.bt-row{font-size:14px;gap:8px}
+  .tx-btns{display:flex;gap:8px;margin-top:8px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://itoshiyou.github.io/thebonjin/tools/text/#app","name":"テキスト整形","url":"https://itoshiyou.github.io/thebonjin/tools/text/","description":"英数字・カタカナ・記号の全角と半角の変換、スペースや空行の削除、改行をつなげる、重複行の削除と並べ替え、ひらがなとカタカナの変換を、まとめて一度にできる無料ツール。登録なし・入れた文章はどこにも送られません。","applicationCategory":"MultimediaApplication","operatingSystem":"ブラウザ（Windows・Mac・iPhone・Android）","isAccessibleForFree":true,"inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"provider":{"@id":"https://itoshiyou.github.io/thebonjin/#org"}},{"@type":"WebPage","@id":"https://itoshiyou.github.io/thebonjin/tools/text/#webpage","url":"https://itoshiyou.github.io/thebonjin/tools/text/","name":"テキスト整形 — 全角半角の変換・空白と改行の掃除・ひらがなカタカナ変換｜BONJIN TOOLS","description":"英数字・カタカナ・記号の全角と半角の変換、スペースや空行の削除、改行をつなげる、重複行の削除と並べ替え、ひらがなとカタカナの変換を、まとめて一度にできる無料ツール。登録なし・入れた文章はどこにも送られません。","inLanguage":"ja","isPartOf":{"@id":"https://itoshiyou.github.io/thebonjin/#website"},"about":{"@id":"https://itoshiyou.github.io/thebonjin/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"THE BONJIN","item":"https://itoshiyou.github.io/thebonjin/"},{"@type":"ListItem","position":2,"name":"テキスト整形","item":"https://itoshiyou.github.io/thebonjin/tools/text/"}]}]}</script>
+</head>
+<body>
+<header class="bt-head"><div class="wrap"><a class="bt-logo" href="../">BONJIN<b>TOOLS</b></a><nav><a href="../">ツール一覧</a><a class="wide" href="../../">THE BONJIN</a></nav></div></header>
+<main class="wrap">
+  <div class="bt-title">
+    <p class="bt-no">№ 08 — TEXT</p>
+    <h1>テキスト整形</h1>
+    <p class="bt-lead">貼って、選んで、コピー。</p>
+  </div>
+  <section class="tx">
+    <div><div class="tx-head"><span>もとの文章</span><span id="inCount"></span></div>
+      <textarea id="in" placeholder="ここに貼りつけ">ＴＨＥ　ＢＯＮＪＩＮ　は、宮崎の学生開発集団です。
+ﾎｰﾑﾍﾟｰｼﾞ と ｱﾌﾟﾘ を作っています。
+
+
+連絡先：０９０－１２３４－５６７８（例）
+連絡先：０９０－１２３４－５６７８（例）</textarea></div>
+    <div><div class="tx-head"><span>整えた文章</span><span id="outCount"></span></div>
+      <textarea id="out" readonly></textarea>
+      <div class="tx-btns"><button class="btn" id="copy" type="button">コピー</button><button class="btn ghost" id="back" type="button">左に戻して続ける</button><button class="btn ghost" id="clear" type="button">消す</button></div></div>
+  </section>
+  <section class="tx-ops">
+    <div class="bt-field"><span class="bt-label">英字・数字</span><div class="chips" id="alnum"><button data-v="keep">そのまま</button><button data-v="half" aria-pressed="true">半角に</button><button data-v="full">全角に</button></div></div>
+    <div class="bt-field"><span class="bt-label">カタカナ</span><div class="chips" id="kana"><button data-v="keep">そのまま</button><button data-v="full" aria-pressed="true">全角に</button><button data-v="half">半角に</button></div></div>
+    <div class="bt-field"><span class="bt-label">記号（！？（）など）</span><div class="chips" id="sym"><button data-v="keep" aria-pressed="true">そのまま</button><button data-v="half">半角に</button><button data-v="full">全角に</button></div></div>
+    <div class="bt-field"><span class="bt-label">ひらがな・カタカナ</span><div class="chips" id="hira"><button data-v="keep" aria-pressed="true">そのまま</button><button data-v="kata">カタカナに</button><button data-v="hira">ひらがなに</button></div></div>
+    <div class="bt-field"><span class="bt-label">空白</span>
+      <label class="bt-row"><input type="checkbox" id="zsp" checked> 全角スペースを半角に</label>
+      <label class="bt-row"><input type="checkbox" id="msp" checked> 続くスペースを1つに</label>
+      <label class="bt-row"><input type="checkbox" id="trim" checked> 行の頭と終わりの空白を消す</label>
+      <label class="bt-row"><input type="checkbox" id="nosp"> スペースをすべて消す</label></div>
+    <div class="bt-field"><span class="bt-label">改行・行</span>
+      <label class="bt-row"><input type="checkbox" id="blank" checked> 空いた行を消す</label>
+      <label class="bt-row"><input type="checkbox" id="join"> 改行をつなげて1行に</label>
+      <label class="bt-row"><input type="checkbox" id="dedupe" checked> 同じ行を1つにする</label>
+      <label class="bt-row"><input type="checkbox" id="sort"> 行を並べ替える（あいうえお順）</label></div>
+  </section>
+</main>
+<footer class="bt-foot"><div class="wrap"><h2>BONJIN TOOLS</h2><ul class="bt-others" id="bt-others"></ul>
+  <div class="bt-credit"><a href="../../">THE BONJIN</a><span class="en">© 2026 THE BONJIN</span></div></div></footer>
+<script src="../bt.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

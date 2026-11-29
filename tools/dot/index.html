@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>写真をドット絵に — 昔のゲームみたいなアイコンを作る｜BONJIN TOOLS</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="description" content="写真を、昔のゲームのようなドット絵に変える無料ツール。ドットの細かさ、色の数、ゲーム機風・緑の4色・セピアなどの色の組み合わせ、ディザ（点々の陰影）を選べます。SNSのアイコンにどうぞ。登録なし、写真はどこにも送られません。">
+<link rel="canonical" href="https://itoshiyou.github.io/thebonjin/tools/dot/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THE BONJIN">
+<meta property="og:title" content="写真をドット絵に — 昔のゲームみたいなアイコンを作る｜BONJIN TOOLS">
+<meta property="og:description" content="写真を、昔のゲームのようなドット絵に変える無料ツール。ドットの細かさ、色の数、ゲーム機風・緑の4色・セピアなどの色の組み合わせ、ディザ（点々の陰影）を選べます。SNSのアイコンにどうぞ。登録なし、写真はどこにも送られません。">
+<meta property="og:url" content="https://itoshiyou.github.io/thebonjin/tools/dot/">
+<meta property="og:image" content="https://itoshiyou.github.io/thebonjin/tools/og/dot.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<style>#cv{image-rendering:pixelated}.dt-pal{display:flex;gap:2px;margin-top:4px;flex-wrap:wrap}.dt-pal i{width:14px;height:14px;border-radius:2px;display:block}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://itoshiyou.github.io/thebonjin/tools/dot/#app","name":"写真をドット絵に","url":"https://itoshiyou.github.io/thebonjin/tools/dot/","description":"写真を、昔のゲームのようなドット絵に変える無料ツール。ドットの細かさ、色の数、ゲーム機風・緑の4色・セピアなどの色の組み合わせ、ディザ（点々の陰影）を選べます。SNSのアイコンにどうぞ。登録なし、写真はどこにも送られません。","applicationCategory":"MultimediaApplication","operatingSystem":"ブラウザ（Windows・Mac・iPhone・Android）","isAccessibleForFree":true,"inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"provider":{"@id":"https://itoshiyou.github.io/thebonjin/#org"}},{"@type":"WebPage","@id":"https://itoshiyou.github.io/thebonjin/tools/dot/#webpage","url":"https://itoshiyou.github.io/thebonjin/tools/dot/","name":"写真をドット絵に — 昔のゲームみたいなアイコンを作る｜BONJIN TOOLS","description":"写真を、昔のゲームのようなドット絵に変える無料ツール。ドットの細かさ、色の数、ゲーム機風・緑の4色・セピアなどの色の組み合わせ、ディザ（点々の陰影）を選べます。SNSのアイコンにどうぞ。登録なし、写真はどこにも送られません。","inLanguage":"ja","isPartOf":{"@id":"https://itoshiyou.github.io/thebonjin/#website"},"about":{"@id":"https://itoshiyou.github.io/thebonjin/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"THE BONJIN","item":"https://itoshiyou.github.io/thebonjin/"},{"@type":"ListItem","position":2,"name":"写真をドット絵に","item":"https://itoshiyou.github.io/thebonjin/tools/dot/"}]}]}</script>
+</head>
+<body>
+<header class="bt-head"><div class="wrap"><a class="bt-logo" href="../">BONJIN<b>TOOLS</b></a><nav><a href="../">ツール一覧</a><a class="wide" href="../../">THE BONJIN</a></nav></div></header>
+<main class="wrap">
+  <div class="bt-title">
+    <p class="bt-no">№ 06 — PIXEL ART</p>
+    <h1>写真をドット絵に</h1>
+    <p class="bt-lead">昔のゲームみたいな一枚に。アイコンにも。</p>
+  </div>
+  <section class="bt-tool">
+    <div class="bt-stage"><div class="bt-empty" id="empty">写真を選ぶと、ここに出ます</div><canvas id="cv" hidden></canvas></div>
+    <div class="bt-panel">
+      <label class="bt-file" id="drop"><input type="file" accept="image/*"><span id="dropText">写真を選ぶ（ドラッグでも）</span></label>
+      <div id="samples"></div>
+      <div class="bt-field"><label for="size">ドットの数（横）<span id="sizeV"></span></label><input id="size" type="range" min="12" max="128" value="48"></div>
+      <div class="bt-field"><span class="bt-label">色の組み合わせ</span>
+        <div class="chips" id="pal"><button data-v="auto" aria-pressed="true">写真から</button><button data-v="game">ゲーム機風</button><button data-v="green">緑の4色</button><button data-v="sepia">セピア</button><button data-v="pastel">パステル</button><button data-v="mono">白黒</button></div>
+        <div class="dt-pal" id="palView"></div></div>
+      <div class="bt-field" id="countField"><label for="count">色の数 <span id="countV"></span></label><input id="count" type="range" min="2" max="32" value="12"></div>
+      <div class="bt-field"><span class="bt-label">形</span>
+        <div class="chips" id="ratio"><button data-v="orig" aria-pressed="true">元のまま</button><button data-v="1">正方形（アイコン）</button></div></div>
+      <label class="bt-row" style="font-size:14px"><input type="checkbox" id="dither"> 点々で陰影をつける（ディザ）</label>
+      <label class="bt-row" style="font-size:14px"><input type="checkbox" id="grid"> マス目を入れる</label>
+      <div class="bt-out"><button class="btn" id="save" type="button" disabled>保存</button><button class="btn ghost" id="share" type="button" disabled>共有</button></div>
+    </div>
+  </section>
+</main>
+<footer class="bt-foot"><div class="wrap"><h2>BONJIN TOOLS</h2><ul class="bt-others" id="bt-others"></ul>
+  <div class="bt-credit"><a href="../../">THE BONJIN</a><span class="en">© 2026 THE BONJIN</span></div></div></footer>
+<script src="../bt.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

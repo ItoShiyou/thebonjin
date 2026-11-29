@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>写真に、枠を。— ポラロイド風・フィルム風・日付入りの写真フレーム｜BONJIN TOOLS</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="description" content="写真にポラロイド風・フィルム風・余白の枠を付けて、日付や一言を入れられる無料ツール。フィルム風やセピアの色味も選べます。保存した写真には位置情報が残りません。登録なし、写真はどこにも送られません。">
+<link rel="canonical" href="https://itoshiyou.github.io/thebonjin/tools/photo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THE BONJIN">
+<meta property="og:title" content="写真に、枠を。— ポラロイド風・フィルム風・日付入りの写真フレーム｜BONJIN TOOLS">
+<meta property="og:description" content="写真にポラロイド風・フィルム風・余白の枠を付けて、日付や一言を入れられる無料ツール。フィルム風やセピアの色味も選べます。保存した写真には位置情報が残りません。登録なし、写真はどこにも送られません。">
+<meta property="og:url" content="https://itoshiyou.github.io/thebonjin/tools/photo/">
+<meta property="og:image" content="https://itoshiyou.github.io/thebonjin/tools/og/photo.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://itoshiyou.github.io/thebonjin/tools/photo/#app","name":"写真に、枠を。","url":"https://itoshiyou.github.io/thebonjin/tools/photo/","description":"写真にポラロイド風・フィルム風・余白の枠を付けて、日付や一言を入れられる無料ツール。フィルム風やセピアの色味も選べます。保存した写真には位置情報が残りません。登録なし、写真はどこにも送られません。","applicationCategory":"MultimediaApplication","operatingSystem":"ブラウザ（Windows・Mac・iPhone・Android）","isAccessibleForFree":true,"inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"provider":{"@id":"https://itoshiyou.github.io/thebonjin/#org"}},{"@type":"WebPage","@id":"https://itoshiyou.github.io/thebonjin/tools/photo/#webpage","url":"https://itoshiyou.github.io/thebonjin/tools/photo/","name":"写真に、枠を。— ポラロイド風・フィルム風・日付入りの写真フレーム｜BONJIN TOOLS","description":"写真にポラロイド風・フィルム風・余白の枠を付けて、日付や一言を入れられる無料ツール。フィルム風やセピアの色味も選べます。保存した写真には位置情報が残りません。登録なし、写真はどこにも送られません。","inLanguage":"ja","isPartOf":{"@id":"https://itoshiyou.github.io/thebonjin/#website"},"about":{"@id":"https://itoshiyou.github.io/thebonjin/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"THE BONJIN","item":"https://itoshiyou.github.io/thebonjin/"},{"@type":"ListItem","position":2,"name":"写真に、枠を。","item":"https://itoshiyou.github.io/thebonjin/tools/photo/"}]}]}</script>
+</head>
+<body>
+<header class="bt-head"><div class="wrap"><a class="bt-logo" href="../">BONJIN<b>TOOLS</b></a><nav><a href="../">ツール一覧</a><a class="wide" href="../../">THE BONJIN</a></nav></div></header>
+<main class="wrap">
+  <div class="bt-title">
+    <p class="bt-no">№ 01 — PHOTO FRAME</p>
+    <h1>写真に、枠を。</h1>
+    <p class="bt-lead">ポラロイド、フィルム、余白。日付と一言も。</p>
+  </div>
+  <section class="bt-tool">
+    <div class="bt-stage" id="stage"><div class="bt-empty" id="empty">写真を選ぶと、ここに出ます</div><canvas id="cv" hidden></canvas></div>
+    <div class="bt-panel">
+      <label class="bt-file" id="drop"><input type="file" accept="image/*"><span id="dropText">写真を選ぶ（ドラッグでも）</span></label>
+      <div id="samples"></div>
+      <div class="bt-field"><span class="bt-label">枠</span>
+        <div class="chips" id="frame"><button data-v="polaroid" aria-pressed="true">ポラロイド</button><button data-v="film">フィルム</button><button data-v="border">余白</button><button data-v="none">なし</button></div></div>
+      <div class="bt-field"><span class="bt-label">写真の形</span>
+        <div class="chips" id="ratio"><button data-v="1" aria-pressed="true">正方形</button><button data-v="1.25">4:5</button><button data-v="0.75">4:3 横</button><button data-v="1.7778">9:16</button><button data-v="orig">元のまま</button></div></div>
+      <div class="bt-field"><span class="bt-label">色味</span>
+        <div class="chips" id="tone"><button data-v="none" aria-pressed="true">そのまま</button><button data-v="film">フィルム</button><button data-v="sepia">セピア</button><button data-v="mono">モノクロ</button><button data-v="pop">あざやか</button></div></div>
+      <div class="bt-field" id="bgField"><span class="bt-label">枠の色</span>
+        <div class="chips" id="paper"><button data-v="#FBF8F1" aria-pressed="true">白</button><button data-v="#EADFCB">生成り</button><button data-v="#F6D9D3">さくら</button><button data-v="#D9E3EC">そら</button><button data-v="#26211C">墨</button></div></div>
+      <div class="bt-field"><label for="cap">一言</label><input id="cap" type="text" maxlength="30" placeholder="例：はじめての宮崎"></div>
+      <label class="bt-row" style="font-size:14px"><input type="checkbox" id="date"> 日付を入れる <input id="dateVal" type="date" style="width:auto;padding:4px 8px;font-size:14px"></label>
+      <label class="bt-row" style="font-size:14px" id="tiltRow"><input type="checkbox" id="tilt"> 机に置いたように傾ける</label>
+      <div class="bt-out"><button class="btn" id="save" type="button" disabled>保存</button><button class="btn ghost" id="share" type="button" disabled>共有</button></div>
+      <p class="bt-note">保存した写真には、位置情報などの撮影データは残りません。</p>
+    </div>
+  </section>
+</main>
+<footer class="bt-foot"><div class="wrap"><h2>BONJIN TOOLS</h2><ul class="bt-others" id="bt-others"></ul>
+  <div class="bt-credit"><a href="../../">THE BONJIN</a><span class="en">© 2026 THE BONJIN</span></div></div></footer>
+<script src="../bt.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

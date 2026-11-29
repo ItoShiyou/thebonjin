@@ -5,7 +5,7 @@
 AI のクローラーの多くは動かさない。書いておかないと、事業・メンバー・実績・団体概要が見えない。
 表示は今までどおり main.js が同じ場所を描き直すので、見た目は変わらない。
 
-使い方: content.js を直したら  python3 tools/prerender.py
+使い方: content.js を直したら  python3 scripts/prerender.py
 （Google Chrome を使う。書き込んだ部分は <!--pre:ID--> 〜 <!--/pre:ID--> で囲まれ、次の実行で置き換わる）"""
 import pathlib, re, subprocess, tempfile
 import lxml.html

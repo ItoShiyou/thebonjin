@@ -1,5 +1,5 @@
 """ページごとの SEO・AIO 用の <head> を書き換える。
-使い方: python3 tools/seo.py   （BASE を変えれば独自ドメインに一括で切り替わる）"""
+使い方: python3 scripts/seo.py   （BASE を変えれば独自ドメインに一括で切り替わる）"""
 import json, re, html, pathlib
 BASE = "https://itoshiyou.github.io/thebonjin/"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -79,6 +79,28 @@ PAGES = {
    extra=lambda u: [dict(UBU, url=u)]),
 }
 
+# ---- BONJIN TOOLS（無料のツール集）：題名と説明は各ページの <title> と description をそのまま使う ----
+# まだどこからもリンクしない（修正が終わったら True にして、sitemap と llms.txt に載せる）
+TOOLS_LISTED = False
+TOOLS = [("photo", "写真に、枠を。"), ("qr", "デザインQR"), ("collage", "写真コラージュ"), ("futatsu", "ふたつの言葉"),
+         ("hanko", "ハンコメーカー"), ("dot", "写真をドット絵に"), ("nenga", "年賀状とカレンダー"), ("text", "テキスト整形")]
+def _head(f):
+    t = (ROOT / f).read_text(encoding="utf-8")
+    return (html.unescape(re.search(r"<title>(.*?)</title>", t, re.S).group(1)),
+            html.unescape(re.search(r'<meta name="description" content="([^"]*)">', t).group(1)))
+def _app(name, u, desc):
+    return {"@type": "WebApplication", "@id": u + "#app", "name": name, "url": u, "description": desc, "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "ブラウザ（Windows・Mac・iPhone・Android）", "isAccessibleForFree": True, "inLanguage": "ja",
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "provider": {"@id": ORG_ID}}
+_t, _d = _head("tools/index.html")
+PAGES["tools/index.html"] = dict(path="tools/", crumb="BONJIN TOOLS", title=_t, desc=_d, image=BASE + "tools/og/tools.png",
+  extra=lambda u: [{"@type": "ItemList", "name": "BONJIN TOOLS", "itemListElement": [
+    {"@type": "ListItem", "position": i + 1, "url": BASE + f"tools/{k}/", "name": n} for i, (k, n) in enumerate(TOOLS)]}])
+for _k, _n in TOOLS:
+    _t, _d = _head(f"tools/{_k}/index.html")
+    PAGES[f"tools/{_k}/index.html"] = dict(path=f"tools/{_k}/", crumb=_n, title=_t, desc=_d, image=BASE + f"tools/og/{_k}.png",
+      extra=(lambda n, d: (lambda u: [_app(n, u, d)]))(_n, _d))
+
 def faq(text):
     qs = re.findall(r"<details><summary>(.*?)</summary>(.*?)</details>", text, re.S)
     clean = lambda h: html.unescape(re.sub(r"<[^>]+>", "", h)).strip()
@@ -105,7 +127,7 @@ for f, d in PAGES.items():
     s = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="' + e(d["title"]) + '">', s, 1)
     s = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="' + e(d["desc"]) + '">', s, 1)
     s = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="' + url + '">', s, 1)
-    s = re.sub(r'<meta property="og:image" content="[^"]*">', '<meta property="og:image" content="' + BASE + 'assets/poster2.png">', s, 1)
+    s = re.sub(r'<meta property="og:image" content="[^"]*">', '<meta property="og:image" content="' + d.get("image", BASE + "assets/poster2.png") + '">', s, 1)
     s = re.sub(r'\n<script type="application/ld\+json">.*?</script>', "", s, flags=re.S)
     s = s.replace("</head>", '<script type="application/ld+json">' + ld + "</script>\n</head>", 1)
     p.write_text(s, encoding="utf-8")
@@ -114,11 +136,25 @@ for f, d in PAGES.items():
 # ---- robots.txt / sitemap.xml / llms.txt ----
 import datetime
 today = datetime.date.today().isoformat()
-pri = {"": "1.0", "web.html": "0.9", "student.html": "0.9", "ai.html": "0.9", "works/site.html": "0.8", "apps.html": "0.6"}
+pri = {"": "1.0", "web.html": "0.9", "student.html": "0.9", "ai.html": "0.9", "works/site.html": "0.8", "apps.html": "0.6", "tools/": "0.8"}
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-    f"  <url><loc>{BASE + d['path']}</loc><lastmod>{today}</lastmod><priority>{pri.get(d['path'], '0.5')}</priority></url>\n" for d in PAGES.values()) + "</urlset>\n", encoding="utf-8")
+    f"  <url><loc>{BASE + d['path']}</loc><lastmod>{today}</lastmod><priority>{pri.get(d['path'], '0.7' if d['path'].startswith('tools/') else '0.5')}</priority></url>\n" for d in PAGES.values() if TOOLS_LISTED or not d['path'].startswith('tools/')) + "</urlset>\n", encoding="utf-8")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /shots/\n\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
 # llms.txt は手で直したら、ここも同じ内容にそろえる（実行のたびにこの文面で上書きされる）
+TOOLS_LLMS = f"""
+## BONJIN TOOLS（無料のツール集）
+
+[BONJIN TOOLS]({BASE}tools/)：登録なし・広告なし・無料。写真や文字はブラウザの中だけで処理し、外に送らない。
+
+- [写真に、枠を。（ポラロイド・フィルム・日付入りの写真フレーム）]({BASE}tools/photo/)
+- [デザインQR（色・点の形・真ん中の絵文字やロゴ、Wi-Fi対応）]({BASE}tools/qr/)
+- [写真コラージュ（2〜9枚を1枚に）]({BASE}tools/collage/)
+- [ふたつの言葉（角度で読みが変わる文字の動画）]({BASE}tools/futatsu/)
+- [ハンコメーカー（丸印・角印・小判・日付印、透明PNG）]({BASE}tools/hanko/)
+- [写真をドット絵に]({BASE}tools/dot/)
+- [年賀状とカレンダー（2027年 未年、祝日入り）]({BASE}tools/nenga/)
+- [テキスト整形（全角半角・空白・改行・ひらがなカタカナ）]({BASE}tools/text/)
+"""
 (ROOT / "llms.txt").write_text(f"""# THE BONJIN（ザ・ボンジン）
 
 > 宮崎を拠点に、ゲームとアプリを作る学生の開発集団。名刺とホームページの制作、中小企業のAI業務改善、iPhoneアプリ・ゲーム開発を、全国からオンラインで受け付けている（宮崎県内は対面も可）。相談は無料。
@@ -136,7 +172,7 @@ pri = {"": "1.0", "web.html": "0.9", "student.html": "0.9", "ai.html": "0.9", "w
 - [AI業務改善支援]({BASE}ai.html)：中小企業向け。現場の困りごとを聞き取り、AIで試せる業務を一つ選んで試作し、社内で使えるテンプレートと手順書にまとめる。初回ヒアリング無料。使うツールが決まっていなくても相談できる。
 - アプリ開発・ゲーム開発・システム開発：企画から App Store 公開まで。料金は応相談。
 - Tシャツ制作：準備中。
-
+{TOOLS_LLMS if TOOLS_LISTED else ''}
 ## 実績
 
 トップページの「実績・目録」（{BASE}#products）と同じ内容。公開しているもの12点。

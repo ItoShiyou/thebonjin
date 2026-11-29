@@ -11,6 +11,17 @@
 - **members/ozono.html / members/gitpullpull.html**: メンバー紹介ページ。名簿の詳細からリンクされる。台帳の1行をページに拡大した形（巨大な名前、罫線のリンク行、尾薗の作品はテキスト目録）。
 - **ドグマ監査（2026-11-12）**: DOGMA.md／STEAL-LIST.md で再点検。本文フォントの Inter を廃し Zen Kaku Gothic New に（DOGMA §1-7）。apps.html の App Store ボタン×6 をゴースト化し、橙の主アクションは申込ボタン1つに限定（オレンジ配給制）。活動ログに打ち消し線の編集痕跡を実装（~~旧文~~ → <s>、計~~3本~~6本)。禁止語・href="#" はゼロ件を確認。
 
+## v10（2026-11-29 追加：BONJIN TOOLS）
+- `tools/`（/tools/）：無料のツール集「BONJIN TOOLS — 凡人の、道具箱。」。登録なし・広告なし。写真も文字もブラウザの中だけで処理し、外へ送らない（`fetch` は同じサイトの見本写真を読むときだけ）。
+  01 写真に、枠を。（photo）／02 デザインQR（qr）／03 写真コラージュ（collage）／04 ふたつの言葉（futatsu）／05 ハンコメーカー（hanko）／06 写真をドット絵に（dot）／07 年賀状とカレンダー（nenga）／08 テキスト整形（text）。
+- 共通：見た目は `tools/tools.css`、部品（保存・共有・見本写真・色味）は `tools/bt.js`。入口ページの絵は各ツールで実際に作った作例（`tools/thumbs/`）、共有用の画像は `tools/og/`。
+- ふたつの言葉：`art/02-kyujudo` と `art/01-itteki` を写して、言葉・紙の色・解像度を URL で渡せるようにしたもの（`tools/futatsu/kyujudo.html`・`itteki.html`、検索除外）。親ページが canvas を写して透かしを入れ、MediaRecorder で MP4／WebM にする。
+- デザインQR：`tools/qr/qr.js` に自前の生成器（外部ライブラリなし）。BarcodeDetector で、点の形・角の目・真ん中の絵・カードの全組み合わせが読めることを確認済み。中身が長い（型番13以上）ときは、丸・ひし形の点を自動で「つながる角丸」にする。
+- 年賀状とカレンダー：祝日は `tools/nenga/holidays.js` で計算（振替休日・国民の休日を含む）。
+- 見本写真（`tools/samples/`）は `python3 scripts/tool_samples.py` で計算して描いたもの（実在の写真ではない）。
+- ビルド用スクリプトは `tools/` から `scripts/` に移した（`/tools/` をツール集に使うため）。
+- まだどこからもリンクしていない（直接URLで開ける状態）。各ページの構造化データ（WebApplication）・OGP は `scripts/seo.py` で入れてある。sitemap と llms.txt には、`scripts/seo.py` の `TOOLS_LISTED = True` にしてから実行すると載る。入口ができたら、`content.js` のフッター LINKS にも足す。
+
 ## v9（2026-11-25 追加：LPの申し込み・相談をフォーム送信に）
 - web.html／student.html／ai.html の申し込み・相談は、メールの下書き（mailto）ではなくフォームから直接送る（`form.js`）。
 - 送信は FormSubmit（formsubmit.co、無料・サーバ不要）経由で **itwoshiyou+thebonjin@gmail.com** に届く。Gmail で「宛先: itwoshiyou+thebonjin@gmail.com」のフィルタを作れば振り分けられる。
@@ -94,7 +105,7 @@
 - 公開先：https://itoshiyou.github.io/thebonjin/ （GitHub Pages、main ブランチのルート）
 - メンバー表示：中心メンバー（尾薗・生方）とサブメンバー（梶川・gitpullpull・伊藤しよう）に分けた（content.js の `group`）
 - 対応エリアを全国（オンライン）に。旧サイトへのリンクを削除
-- SEO／AIO：`python3 tools/seo.py` で各ページの title・description・canonical・OGP・構造化データ（JSON-LD、FAQ含む）と、`sitemap.xml`・`robots.txt`・`llms.txt` をまとめて書き出す。LPの「よくある質問」を直したら再実行する
-- AI向けのプリレンダー：`content.js` を直したら `python3 tools/prerender.py` も実行する。トップの事業・メンバー・実績・団体概要を HTML にも書き込み、JavaScript を動かさない AI のクローラー（ChatGPT・Claude・Perplexity など）にも読めるようにする（Google Chrome を使う。見た目は main.js が同じ場所を描き直すので変わらない）
-- `llms.txt` を手で直したら、`tools/seo.py` の中の llms.txt の文面も同じにそろえる（seo.py を実行するとその文面で上書きされるため）
-- 独自ドメイン（例：thebonjin.com）に移るときは、`tools/seo.py` の `BASE` を変えて再実行し、`CNAME` を置く
+- SEO／AIO：`python3 scripts/seo.py` で各ページの title・description・canonical・OGP・構造化データ（JSON-LD、FAQ含む）と、`sitemap.xml`・`robots.txt`・`llms.txt` をまとめて書き出す。LPの「よくある質問」を直したら再実行する
+- AI向けのプリレンダー：`content.js` を直したら `python3 scripts/prerender.py` も実行する。トップの事業・メンバー・実績・団体概要を HTML にも書き込み、JavaScript を動かさない AI のクローラー（ChatGPT・Claude・Perplexity など）にも読めるようにする（Google Chrome を使う。見た目は main.js が同じ場所を描き直すので変わらない）
+- `llms.txt` を手で直したら、`scripts/seo.py` の中の llms.txt の文面も同じにそろえる（seo.py を実行するとその文面で上書きされるため）
+- 独自ドメイン（例：thebonjin.com）に移るときは、`scripts/seo.py` の `BASE` を変えて再実行し、`CNAME` を置く

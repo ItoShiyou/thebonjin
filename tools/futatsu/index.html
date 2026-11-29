@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ふたつの言葉 — 角度で入れ替わる、動く文字の動画メーカー｜BONJIN TOOLS</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="description" content="正面から読むと一つ目の言葉、横から読むと二つ目の言葉。墨の粒がまわって言葉が入れ替わる「九十度」と、墨がにじんで入れ替わる「一滴」の動画を、好きな言葉で作れます。登録なし・無料、ブラウザの中だけで動きます。">
+<link rel="canonical" href="https://itoshiyou.github.io/thebonjin/tools/futatsu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THE BONJIN">
+<meta property="og:title" content="ふたつの言葉 — 角度で入れ替わる、動く文字の動画メーカー｜BONJIN TOOLS">
+<meta property="og:description" content="正面から読むと一つ目の言葉、横から読むと二つ目の言葉。墨の粒がまわって言葉が入れ替わる「九十度」と、墨がにじんで入れ替わる「一滴」の動画を、好きな言葉で作れます。登録なし・無料、ブラウザの中だけで動きます。">
+<meta property="og:url" content="https://itoshiyou.github.io/thebonjin/tools/futatsu/">
+<meta property="og:image" content="https://itoshiyou.github.io/thebonjin/tools/og/futatsu.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<style>
+  .ft-box{position:relative;width:100%;display:flex;justify-content:center}
+  .ft-frame{border:0;background:#F3ECDF;touch-action:none}
+  .ft-rec{position:absolute;left:12px;top:12px;display:none;align-items:center;gap:8px;background:rgba(58,46,36,.86);color:#F3ECDF;font-size:12px;padding:4px 10px;border-radius:99px}
+  .ft-rec.on{display:flex}
+  .ft-rec i{width:8px;height:8px;border-radius:50%;background:#E0483A;animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .ft-bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+  .ft-bar i{display:block;height:100%;width:0;background:var(--accent)}
+  .ft-result{display:none;flex-direction:column;gap:10px;border:1px solid var(--line);background:var(--paper-3);padding:12px;border-radius:4px}
+  .ft-result.on{display:flex}
+  .ft-result video{width:100%;max-height:340px;background:#000}
+  .ft-hint{font-size:12px;color:var(--body)}
+  .ft-ex{display:flex;flex-wrap:wrap;gap:6px}
+  .ft-ex button{font:inherit;font-size:12.5px;border:0;background:none;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0 2px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://itoshiyou.github.io/thebonjin/tools/futatsu/#app","name":"ふたつの言葉","url":"https://itoshiyou.github.io/thebonjin/tools/futatsu/","description":"正面から読むと一つ目の言葉、横から読むと二つ目の言葉。墨の粒がまわって言葉が入れ替わる「九十度」と、墨がにじんで入れ替わる「一滴」の動画を、好きな言葉で作れます。登録なし・無料、ブラウザの中だけで動きます。","applicationCategory":"MultimediaApplication","operatingSystem":"ブラウザ（Windows・Mac・iPhone・Android）","isAccessibleForFree":true,"inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"provider":{"@id":"https://itoshiyou.github.io/thebonjin/#org"}},{"@type":"WebPage","@id":"https://itoshiyou.github.io/thebonjin/tools/futatsu/#webpage","url":"https://itoshiyou.github.io/thebonjin/tools/futatsu/","name":"ふたつの言葉 — 角度で入れ替わる、動く文字の動画メーカー｜BONJIN TOOLS","description":"正面から読むと一つ目の言葉、横から読むと二つ目の言葉。墨の粒がまわって言葉が入れ替わる「九十度」と、墨がにじんで入れ替わる「一滴」の動画を、好きな言葉で作れます。登録なし・無料、ブラウザの中だけで動きます。","inLanguage":"ja","isPartOf":{"@id":"https://itoshiyou.github.io/thebonjin/#website"},"about":{"@id":"https://itoshiyou.github.io/thebonjin/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"THE BONJIN","item":"https://itoshiyou.github.io/thebonjin/"},{"@type":"ListItem","position":2,"name":"ふたつの言葉","item":"https://itoshiyou.github.io/thebonjin/tools/futatsu/"}]}]}</script>
+</head>
+<body>
+<header class="bt-head"><div class="wrap"><a class="bt-logo" href="../">BONJIN<b>TOOLS</b></a><nav><a href="../">ツール一覧</a><a class="wide" href="../../">THE BONJIN</a></nav></div></header>
+<main class="wrap">
+  <div class="bt-title">
+    <p class="bt-no">№ 04 — TWO WORDS</p>
+    <h1>ふたつの言葉</h1>
+    <p class="bt-lead">正面から読むと、ひとつめ。横から読むと、ふたつめ。</p>
+  </div>
+
+  <section class="bt-tool">
+    <div class="bt-stage" id="stage">
+      <div class="ft-box" id="box">
+        <iframe class="ft-frame" id="frame" title="ふたつの言葉のプレビュー" allow="autoplay"></iframe>
+        <div class="ft-rec" id="recBadge"><i></i><span id="recText">録画中</span></div>
+      </div>
+    </div>
+
+    <div class="bt-panel">
+      <div class="bt-field"><span class="bt-label">動き</span>
+        <div class="chips" id="mode"><button data-v="kyujudo" aria-pressed="true">九十度（まわると入れ替わる）</button><button data-v="itteki">一滴（にじんで入れ替わる）</button></div>
+      </div>
+      <div class="bt-field"><label for="a">ひとつめの言葉</label><input id="a" type="text" value="凡人" maxlength="16" autocomplete="off"></div>
+      <div class="bt-field"><label for="b">ふたつめの言葉</label><input id="b" type="text" value="THE Bonjin" maxlength="16" autocomplete="off">
+        <span class="ft-hint" id="bHint">スペースか「/」で改行</span></div>
+      <div class="bt-field"><span class="bt-label">例</span>
+        <div class="ft-ex" id="ex">
+          <button data-a="おめでとう" data-b="HAPPY BIRTHDAY">おめでとう ⇄ HAPPY BIRTHDAY</button>
+          <button data-a="ありがとう" data-b="THANK YOU">ありがとう ⇄ THANK YOU</button>
+          <button data-a="宮崎" data-b="MIYAZAKI">宮崎 ⇄ MIYAZAKI</button>
+          <button data-a="合格" data-b="サクラサク">合格 ⇄ サクラサク</button>
+          <button data-a="好き" data-b="大好き">好き ⇄ 大好き</button>
+        </div>
+      </div>
+      <div class="bt-field"><span class="bt-label">形</span>
+        <div class="chips" id="shape"><button data-v="1:1" aria-pressed="true">正方形</button><button data-v="9:16">縦長（ストーリーズ）</button><button data-v="16:9">横長</button></div>
+      </div>
+      <div class="bt-field"><span class="bt-label">紙の色</span>
+        <div class="chips" id="tone"><button data-v="sepia" aria-pressed="true">セピア</button><button data-v="white">白</button><button data-v="night">夜</button></div>
+      </div>
+      <label class="bt-row" id="dropRow" style="font-size:14px"><input type="checkbox" id="drop"> オレンジの一滴</label>
+      <button class="btn ghost block" id="apply" type="button">この言葉で見る</button>
+      <div class="bt-field">
+        <button class="btn block" id="rec" type="button">動画を作る</button>
+        <div class="ft-bar" aria-hidden="true"><i id="bar"></i></div>
+        <span class="bt-note" id="recNote">九十度は約18秒、一滴は約34秒の動画になります。</span>
+      </div>
+      <div class="ft-result" id="result">
+        <video id="video" controls playsinline loop muted></video>
+        <div class="bt-out"><button class="btn" id="save" type="button">動画を保存</button><button class="btn ghost" id="share" type="button">共有する</button></div>
+        <span class="bt-note" id="fmt"></span>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer class="bt-foot"><div class="wrap"><h2>BONJIN TOOLS</h2><ul class="bt-others" id="bt-others"></ul>
+  <div class="bt-credit"><a href="../../">THE BONJIN</a><span class="en">© 2026 THE BONJIN</span></div>
+</div></footer>
+<script src="../bt.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

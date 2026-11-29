@@ -1,0 +1,96 @@
+/* BONJIN TOOLS — 共通の見た目
+   本体サイト（style.css）と同じ紙・墨茶・セピア。道具なので、余白は少しだけ詰める。 */
+:root{
+  --paper:#F3ECDF; --paper-2:#EAE0CE; --paper-3:#FAF6EE;
+  --ink:#3A2E24; --ink-soft:#54453A; --body:#7A6755; --line:#D5C6AE; --accent:#8C5E3C; --shu:#B8432F;
+  --font-serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --font-body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+  --font-en:"Cormorant Garamond","Times New Roman",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.9;letter-spacing:.04em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--accent);color:var(--paper)}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+h1,h2,h3{font-family:var(--font-serif);font-weight:600;letter-spacing:.08em;line-height:1.5}
+.en{font-family:var(--font-en);font-style:italic;letter-spacing:.08em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+@media(max-width:640px){.wrap{padding:0 16px}}
+
+/* header */
+.bt-head{border-bottom:1px solid var(--line)}
+.bt-head .wrap{display:flex;justify-content:space-between;align-items:center;height:60px;gap:16px}
+.bt-logo{font-family:var(--font-en);font-style:italic;font-size:20px;letter-spacing:.12em;text-decoration:none;white-space:nowrap}
+.bt-logo b{font-style:normal;font-family:var(--font-serif);font-weight:700;font-size:15px;letter-spacing:.2em;margin-left:.4em}
+.bt-head nav{display:flex;gap:18px;font-size:13px;white-space:nowrap}
+.bt-head nav a{text-decoration:none;color:var(--ink-soft)}
+@media(max-width:520px){.bt-head nav .wide{display:none}}
+
+/* title block */
+.bt-title{padding:40px 0 22px}
+.bt-no{font-family:var(--font-en);font-style:italic;color:var(--accent);font-size:15px;letter-spacing:.14em}
+.bt-title h1{font-size:clamp(28px,5vw,44px);margin:4px 0 8px}
+.bt-lead{color:var(--ink-soft);max-width:44em}
+.bt-promise{display:inline-flex;align-items:center;gap:.6em;margin-top:14px;font-size:12.5px;color:var(--ink-soft);border:1px solid var(--line);padding:4px 12px;border-radius:99px;background:var(--paper-3)}
+.bt-promise::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+/* tool layout: preview + controls */
+.bt-tool{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.9fr);gap:28px;align-items:start;padding-bottom:40px}
+@media(max-width:860px){.bt-tool{grid-template-columns:1fr;gap:18px}}
+.bt-stage{position:sticky;top:12px;background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:14px;display:flex;align-items:center;justify-content:center;min-height:280px}
+@media(max-width:860px){.bt-stage{position:relative;top:0}}
+.bt-stage canvas,.bt-stage img,.bt-stage video,.bt-stage iframe{max-width:100%;max-height:72vh;display:block;box-shadow:0 1px 0 rgba(58,46,36,.08),0 8px 24px -12px rgba(58,46,36,.35)}
+.checker{background-color:#fff;background-image:linear-gradient(45deg,#e9e2d6 25%,transparent 25%),linear-gradient(-45deg,#e9e2d6 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e9e2d6 75%),linear-gradient(-45deg,transparent 75%,#e9e2d6 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0}
+.bt-empty{color:var(--body);font-size:14px;text-align:center;padding:40px 10px;line-height:2}
+
+.bt-panel{display:flex;flex-direction:column;gap:18px}
+.bt-field{display:flex;flex-direction:column;gap:6px}
+.bt-field > label,.bt-label{font-size:12.5px;color:var(--ink-soft);letter-spacing:.08em;font-weight:500}
+.bt-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=text],input[type=number],textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--paper-3);border:1px solid var(--line);border-radius:3px;padding:8px 10px;width:100%}
+textarea{min-height:120px;resize:vertical;line-height:1.7}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=color]{width:42px;height:34px;border:1px solid var(--line);border-radius:3px;background:var(--paper-3);padding:2px;cursor:pointer}
+input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
+
+/* choice chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--line);background:var(--paper-3);color:var(--ink);border-radius:99px;cursor:pointer;line-height:1.4}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips button:hover{border-color:var(--accent)}
+
+/* buttons */
+.btn{font:inherit;font-size:14px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:.5em;padding:10px 18px;border-radius:3px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;text-decoration:none;letter-spacing:.08em}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--paper-3);color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default;pointer-events:none}
+.btn.block{width:100%}
+.bt-file{position:relative;border:1.5px dashed var(--line);border-radius:4px;padding:18px;text-align:center;background:var(--paper-3);cursor:pointer;font-size:14px;color:var(--ink-soft)}
+.bt-file:hover,.bt-file.over{border-color:var(--accent);color:var(--accent)}
+.bt-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.bt-out{display:flex;gap:8px;flex-wrap:wrap}
+.bt-out .btn{flex:1;min-width:120px}
+.bt-note{font-size:12.5px;color:var(--body);line-height:1.8}
+
+/* how-to / about */
+.bt-about{border-top:1px solid var(--line);padding:32px 0 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.bt-about h2{font-size:17px;margin-bottom:6px}
+.bt-about p,.bt-about li{font-size:14px;color:var(--ink-soft)}
+.bt-about ol,.bt-about ul{padding-left:1.3em}
+
+/* footer: other tools + credit */
+.bt-foot{border-top:1px solid var(--line);margin-top:36px;padding:28px 0 44px;background:var(--paper-2)}
+.bt-foot h2{font-size:14px;letter-spacing:.2em;margin-bottom:12px}
+.bt-others{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px 18px;list-style:none;margin-bottom:26px}
+.bt-others a{text-decoration:none;font-size:14px}
+.bt-others a span{font-family:var(--font-en);font-style:italic;color:var(--accent);margin-right:.5em}
+.bt-others a[aria-current]{color:var(--accent)}
+.bt-credit{font-size:13px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+
+/* toast */
+.bt-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:99px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;z-index:99}
+.bt-toast.on{opacity:1;transform:translateX(-50%)}
+.bt-samples{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:-8px}
+.bt-samples button{font:inherit;font-size:12.5px;border:0;background:none;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
