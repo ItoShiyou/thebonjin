@@ -816,7 +816,7 @@ body.legal{background:var(--paper)}
 }
 
 /* 頼み方（トップ・LP共通） */
-.order-band{position:relative;z-index:1}
+.order-band{position:relative;z-index:1;background:rgba(243,236,223,.97)}
 .order-lead{margin-top:14px;color:var(--ink-soft);font-size:15px}
 .order-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:960px;margin:40px auto 0;counter-reset:none}
 .order-steps li{background:var(--paper-3);border-top:2px solid var(--accent);padding:22px 22px 20px}
