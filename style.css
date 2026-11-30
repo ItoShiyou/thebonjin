@@ -834,3 +834,30 @@ body.legal{background:var(--paper)}
 .hr-pay-btn{display:block;max-width:360px;margin:0 auto 12px;font-size:16px}
 .hr-pay-box .hr-small{text-align:left;margin:0 auto;max-width:480px}
 @media print{.hr-pay-box{display:none}}
+
+/* 事業カード02（名刺 × ホームページ）：申し込みまでできる大きなカード */
+.svc-list{grid-auto-flow:row dense}
+.svc.is-feat{grid-column:1/-1;border-top:2px solid var(--accent);padding:34px 36px 24px}
+.svc.is-feat .svc-body{font-size:15px}
+.svc-feat{margin-top:22px}
+.svc-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin:0}
+.svc-price span{font-size:14px;color:var(--ink-soft)}
+.svc-price small{font-size:12px;letter-spacing:.12em;color:var(--body);margin-right:8px}
+.svc-price b{font-family:var(--font-serif);font-size:34px;font-weight:600;color:var(--ink);letter-spacing:.02em;line-height:1.2}
+.svc-price em{font-style:normal;font-size:12px;color:var(--body);flex-basis:100%}
+.svc-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:22px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.svc-steps li{padding:14px 16px 14px 0;line-height:1.6}
+.svc-steps li+li{padding-left:16px;border-left:1px solid var(--line)}
+.svc-steps .en{display:block;font-size:20px;color:var(--accent);line-height:1}
+.svc-steps b{display:block;font-family:var(--font-serif);font-size:15px;margin:6px 0 2px;letter-spacing:.04em}
+.svc-steps small{font-size:12px;color:var(--body)}
+.svc-apply{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.svc-apply .btn{display:flex;flex-direction:column;align-items:center;min-width:220px;padding:12px 26px;line-height:1.5}
+.svc-apply .btn small{font-size:11px;opacity:.8;letter-spacing:.06em}
+.svc.is-feat .svc-lp{margin-top:16px}
+@media(max-width:760px){
+  .svc.is-feat{padding:28px 20px 18px}
+  .svc-steps{grid-template-columns:minmax(0,1fr)}
+  .svc-steps li+li{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .svc-apply .btn{flex:1 1 100%}
+}

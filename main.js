@@ -54,7 +54,18 @@
         return '<div><h4>' + title + '</h4><ul class="' + cls + '">' +
           items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
       };
-      return '<article class="svc" id="svc-' + esc(it.no) + '">' +
+      var F = it.featured;
+      var feat = F ? '<div class="svc-feat">' +
+        '<p class="svc-price">' + F.prices.map(function (p) {
+          return '<span><small>' + esc(p[0]) + "</small><b>" + esc(p[1]) + "</b>円</span>";
+        }).join("") + '<em>' + esc(F.priceNote) + "</em></p>" +
+        '<ol class="svc-steps">' + F.steps.map(function (st, i) {
+          return '<li><span class="en">0' + (i + 1) + "</span><b>" + esc(st[0]) + "</b><small>" + esc(st[1]) + "</small></li>";
+        }).join("") + "</ol>" +
+        '<div class="svc-apply">' + F.apply.map(function (b, i) {
+          return '<a class="btn' + (i ? " btn-sub" : "") + '" href="' + esc(b[1]) + '">' + esc(b[0]) + "<small>" + esc(b[2]) + "</small></a>";
+        }).join("") + "</div></div>" : "";
+      return '<article class="svc' + (F ? " is-feat" : "") + '" id="svc-' + esc(it.no) + '">' +
         '<header class="svc-head">' +
         '<span class="svc-no en">' + esc(it.no) + "</span>" +
         '<div><p class="svc-en en">' + esc(it.en) + "</p>" +
@@ -62,6 +73,7 @@
         '<span class="chip' + (it.status === "受付中" ? "" : " ghost") + '">' + esc(it.status) + "</span>" +
         "</header>" +
         '<p class="svc-body">' + esc(it.body) + "</p>" +
+        feat +
         (it.lp ? '<p class="svc-lp"><a href="' + esc(it.lp) + '">' + esc(it.lpLabel || "専用ページを見る →") + "</a>" +
           (it.student ? '<a href="' + esc(it.student) + '">学生はこちら（学割） →</a>' : "") + "</p>" : "") +
         '<details class="svc-more"><summary>くわしく</summary><div class="svc-cols">' +
