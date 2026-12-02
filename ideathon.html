@@ -13,51 +13,70 @@
   <meta property="og:title" content="THE Bonjin第一回アイデアソン">
   <meta property="og:description" content="宮崎の学生と地域の企業のつながりを考えるアイデアソン。2026年12月20日（日）開催、参加無料。">
   <meta property="og:url" content="https://itoshiyou.github.io/thebonjin/ideathon.html">
+  <meta property="og:image" content="https://itoshiyou.github.io/thebonjin/assets/ideathon/aoshima.webp">
   <meta property="og:locale" content="ja_JP">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&amp;family=Shippori+Mincho:wght@500;600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <style>
-    .ideathon-hero { padding-top: clamp(132px, 18vw, 204px); }
-    .ideathon-layout { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
-    .ideathon-title { font-size: clamp(1.9rem, 6.7vw, 4.5rem); line-height: 1.35; }
-    .ideathon-title span { display: block; font-size: .5em; margin-bottom: .4em; }
-    .ideathon-summary { margin-top: 1.5rem; font-size: clamp(1.125rem, 2vw, 1.375rem); }
-    .ideathon-eligibility { margin-top: .75rem; font-size: 1rem; }
-    .ideathon-meta { border-top: 1px solid var(--line); align-self: start; }
-    .ideathon-meta div { border-bottom: 1px solid var(--line); padding: 1rem 0; }
-    .ideathon-meta dt { font-size: .875rem; color: var(--ink-soft); }
-    .ideathon-meta dd { font-size: 1.125rem; font-weight: 700; }
-    .ideathon-meta small { display: block; font-size: .9375rem; font-weight: 400; }
-    .ideathon-apply { margin-top: 2rem; }
-    .ideathon-apply .btn { font-size: 1rem; }
-    @media (max-width: 860px) {
-      .ideathon-hero { padding-top: 120px; }
-      .ideathon-layout { grid-template-columns: minmax(0, 1fr); }
-    }
-  </style>
+  <link rel="stylesheet" href="ideathon.css">
 </head>
-<body>
-  <header class="site-head scrolled">
+<body class="ideathon">
+  <a class="event-skip" href="#main">本文へ</a>
+  <header class="event-header">
     <div class="wrap head-in">
       <a class="logo" href="index.html">THE BONJIN</a>
+      <nav class="event-nav" aria-label="企画ページのメニュー">
+        <a href="#about">企画について</a>
+        <a href="#details">開催概要</a>
+        <a class="event-nav-apply" href="#entry">参加申し込み</a>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <section class="block ideathon-hero" aria-labelledby="event-title">
-      <div class="wrap two ideathon-layout">
-        <div>
-          <h1 class="ideathon-title" id="event-title"><span>THE Bonjin 第一回</span>アイデアソン</h1>
-          <p class="ideathon-summary">宮崎の学生と地域の企業のつながりを考えるアイデアソンです。</p>
-          <p class="ideathon-eligibility">AI・プログラミングの経験、学部・学科・学年は問いません。</p>
-          <p class="ideathon-apply"><a class="btn" href="https://forms.gle/L622r1uhLfRC3pu67">参加を申し込む</a></p>
+  <div class="bg event-backdrop" aria-hidden="true">
+    <iframe id="bg-frame" src="art/02-kyujudo/index.html?bg=1&amp;tone=sepia" title="九十度" tabindex="-1" loading="lazy"></iframe>
+    <video id="bg-video" src="assets/ink-loop-v2.mp4" poster="assets/poster2.png" autoplay muted loop playsinline hidden></video>
+  </div>
+
+  <main id="main">
+    <section class="event-hero" aria-labelledby="event-title">
+      <img class="event-hero-image" src="assets/ideathon/aoshima.webp" width="1680" height="934" alt="" fetchpriority="high">
+      <div class="wrap event-hero-copy">
+        <h1 id="event-title"><span>THE Bonjin 第一回</span>アイデアソン</h1>
+        <p class="event-hero-lead">学生の視点から、<br>宮崎とつながるアイデアを。</p>
+        <p class="event-hero-facts"><time datetime="2026-12-20">12月20日（日）</time> 13:00〜17:00 <span>宮崎大学・参加無料</span></p>
+        <a class="event-button event-button-light" href="https://forms.gle/L622r1uhLfRC3pu67">Googleフォームで申し込む</a>
+      </div>
+      <a class="event-photo-location" href="#photos">宮崎市・青島</a>
+    </section>
+
+    <section id="about" class="event-section event-about" aria-labelledby="about-title">
+      <div class="wrap event-about-layout">
+        <div class="event-about-copy">
+          <h2 id="about-title">いつもの宮崎を、<br>学生の目線で考える。</h2>
+          <p>通学で通る道や、よく立ち寄るお店。ふだんの暮らしで感じることから、宮崎の学生と地域の企業のつながりについて考えるアイデアソンです。</p>
+          <p>AIもプログラミングも、初めてで大丈夫。学部・学科・学年を問わず参加できます。</p>
         </div>
-        <dl class="ideathon-meta">
+        <figure class="event-street">
+          <img src="assets/ideathon/wakakusa.webp" width="1120" height="630" loading="lazy" decoding="async" alt="店舗が並ぶ宮崎市の若草通り">
+          <figcaption>宮崎市・若草通り</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="event-art-window" aria-hidden="true"></div>
+
+    <section id="details" class="event-section event-details" aria-labelledby="details-title">
+      <div class="wrap event-details-layout">
+        <div>
+          <h2 id="details-title">開催概要</h2>
+          <p class="event-date" aria-hidden="true">12<span>.</span>20</p>
+        </div>
+        <dl class="event-meta">
           <div>
             <dt>開催日時</dt>
-            <dd><time datetime="2026-12-20">2026年12月20日（日）</time><br><time datetime="13:00">13:00</time>〜<time datetime="17:00">17:00</time></dd>
+            <dd><time datetime="2026-12-20">2026年12月20日（日）</time> <span>13:00〜17:00</span></dd>
           </div>
           <div>
             <dt>会場</dt>
@@ -74,17 +93,46 @@
         </dl>
       </div>
     </section>
+
+    <section id="entry" class="event-section event-entry" aria-labelledby="entry-title">
+      <div class="wrap event-entry-layout">
+        <div>
+          <h2 id="entry-title">参加申し込み</h2>
+          <p>お名前・メールアドレス・所属大学などをフォームに入力し、送信してください。会場の詳細は、登録したメールアドレスに届きます。</p>
+        </div>
+        <a class="event-button event-button-light" href="https://forms.gle/L622r1uhLfRC3pu67">Googleフォームで申し込む</a>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-foot">
+  <footer class="site-foot event-footer">
     <div class="wrap">
       <p class="f-logo">THE BONJIN</p>
-      <p><a href="index.html#ideathon">トップページへ戻る</a></p>
+      <p><a href="index.html#ideathon">公式サイトへ戻る</a></p>
+      <details id="photos">
+        <summary>写真の出典・ライセンス</summary>
+        <ul>
+          <li>青島の空撮 — 松岡明芳。
+            <a href="https://commons.wikimedia.org/wiki/File:2021-01-07_Aoshima_Island_(Miyazaki)Aerial_photography青島_(宮崎県)DJI_0246_(2)空撮.jpg">原典</a>・
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+          <li>若草通り — Sanjp。
+            <a href="https://commons.wikimedia.org/wiki/File:Wakakusa_Street_Miyazaki_Japan.jpg">原典</a>・
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+        </ul>
+        <p>写真は掲載用に縮小・WebP変換し、表示時にトリミングしています。</p>
+      </details>
       <div class="colophon">
         <span>© 2026 THE BONJIN</span>
         <span class="f-legal"><a href="privacy.html">プライバシーポリシー</a></span>
       </div>
     </div>
   </footer>
+  <script src="bg.js"></script>
+  <script>
+    const photoCredits = document.getElementById("photos");
+    document.querySelector(".event-photo-location").addEventListener("click", () => {
+      photoCredits.open = true;
+    });
+  </script>
 </body>
 </html>
