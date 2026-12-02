@@ -181,6 +181,16 @@
 .event-meta small { display: block; font-size: .9rem; font-weight: 400; }
 
 .event-guide { background: var(--paper-2); }
+.event-audience { background: var(--paper-3); }
+.event-audience h2 + p { margin-top: 1rem; }
+.event-audience-list, .event-faq-list { border-top: 1px solid var(--line); }
+.event-audience-list div, .event-faq-list details { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.event-audience-list dt, .event-faq-list summary { font-size: 1.1rem; font-weight: 700; }
+.event-audience-list dd, .event-faq-list p { margin-top: .35rem; color: var(--ink-soft); }
+.event-faq { background: var(--paper-3); }
+.event-faq-list summary { cursor: pointer; }
+.event-faq-list summary::marker { color: var(--accent); }
+.event-faq-list p { padding-left: 1.2rem; }
 .event-guide-intro { margin-top: 1rem; }
 .event-guide-grid {
   display: grid;
