@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>動画を文字に — BONJIN TOOLS</title>
+<meta name="description" content="MP4をASCIIアートの動画に。白黒・カラーを選び、ブラウザ内で変換して保存できます。">
+<link rel="icon" type="image/png" href="../../assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<style>
+  [hidden]{display:none!important}
+  .ascii-stage{flex-direction:column;gap:10px}
+  .ascii-stage video{width:100%;min-height:100px;background:var(--ink)}
+  .ascii-stage .chips{align-self:start}
+  .ascii-file{overflow-wrap:anywhere}
+  .ascii-file:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+  .ascii-progress{width:100%;accent-color:var(--accent)}
+  #error{color:var(--shu)}
+</style>
+</head>
+<body>
+<header class="bt-head"><div class="wrap"><a class="bt-logo" href="../">BONJIN<b>TOOLS</b></a><nav><a href="../">ツール一覧</a><a class="wide" href="../../">THE BONJIN</a></nav></div></header>
+<main class="wrap">
+  <div class="bt-title">
+    <p class="bt-no">№ 09 — ASCII VIDEO</p>
+    <h1>動画を文字に</h1>
+    <p class="bt-lead">文字の濃淡で、MP4を描き直す。</p>
+  </div>
+  <section class="bt-tool" aria-label="動画の変換">
+    <div class="bt-stage ascii-stage">
+      <div class="bt-empty" id="empty">動画を選ぶと、ここに出ます</div>
+      <div class="chips" id="view" aria-label="表示する動画" hidden>
+        <button type="button" data-v="source" aria-pressed="true">元の動画</button>
+        <button type="button" data-v="output" aria-pressed="false">変換後</button>
+      </div>
+      <video id="video" aria-label="動画プレビュー" controls playsinline hidden></video>
+    </div>
+    <div class="bt-panel">
+      <label class="bt-file ascii-file" id="drop"><input id="file" type="file" accept=".mp4,video/mp4"><span id="filename">動画を選ぶ（ドラッグでも）</span></label>
+      <div class="bt-samples"><span class="bt-label">見本で試す</span><button type="button" id="sample">カラーパターン</button></div>
+      <div class="bt-field"><label for="density">文字の数（横） <output id="count" for="density">80</output></label>
+        <input id="density" type="range" min="40" max="140" value="80"></div>
+      <div class="bt-field"><span class="bt-label">文字の色</span>
+        <div class="chips" id="color" role="group" aria-label="文字の色"><button data-v="mono" aria-pressed="true">白黒</button><button data-v="color">元の色</button></div></div>
+      <label class="bt-row"><input type="checkbox" id="audio" checked>元の音声を残す</label>
+      <div class="bt-field">
+        <button class="btn block" id="convert" type="button" disabled>動画を作る</button>
+        <button class="btn ghost block" id="cancel" type="button" hidden>中止</button>
+        <progress id="progress" class="ascii-progress" aria-label="変換の進捗" max="100" hidden></progress>
+        <p class="bt-note" id="status" role="status"></p>
+        <p class="bt-note" id="error" role="alert" hidden></p>
+      </div>
+      <div class="bt-out" id="result" hidden><button class="btn" id="save" type="button">動画を保存</button><button class="btn ghost" id="share" type="button">共有する</button></div>
+      <p class="bt-note">MP4、150 MiB・5分まで。選んだ動画はブラウザの中で処理します。</p>
+    </div>
+  </section>
+</main>
+<footer class="bt-foot"><div class="wrap"><h2>BONJIN TOOLS</h2><ul class="bt-others" id="bt-others"></ul>
+  <div class="bt-credit"><a href="../../">THE BONJIN</a><span class="en">© 2026 THE BONJIN</span></div></div></footer>
+<script src="../bt.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

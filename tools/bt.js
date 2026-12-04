@@ -12,6 +12,7 @@ const TOOLS = [
   ['dot',     '写真をドット絵に',     'ドット絵'],
   ['nenga',   '年賀状とカレンダー',   '年賀状・カレンダー'],
   ['text',    'テキスト整形',         '全角半角・整形'],
+  ['ascii',   '動画を文字に',         'ASCII動画'],
 ];
 const here = (location.pathname.match(/tools\/([a-z]+)\//) || [])[1] || '';
 
