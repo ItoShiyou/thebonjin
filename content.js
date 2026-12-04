@@ -16,7 +16,7 @@ window.SITE = {
      2026-11-17: イベント終了に伴い、イベントの数字からプロジェクトの数字へ） */
   stats: [
     { value: "6", unit: "本", label: "App Store 公開中のアプリ" },
-    { value: "12", unit: "点", label: "公開している作品・実績" },
+    { value: "13", unit: "点", label: "公開している作品・実績" },
     { value: "6", unit: "人", label: "メンバー" },
     { value: "2", unit: "拠点", label: "宮崎・東京" },
   ],
@@ -125,6 +125,7 @@ window.SITE = {
         points: ["名刺のデザイン", "QRコードの作成", "スマホ用プロフィールページ", "名刺とページのデザインをそろえる"],
         examples: ["就活・学会・ビジコン用の名刺と自己紹介ページ", "フリーランスの名刺と作品ページ", "店舗のショップカードとメニューページ"],
         works: [
+          ["大学院生の名刺とプロフィールページ", "works/card-sample/", "依頼の制作物。名前・大学名は架空に変えて掲載"],
           ["尾薗圭亮の名刺ページ", "https://itoshiyou.github.io/business-card/index.html", "名刺から開くプロフィール"],
         ],
       },
@@ -322,6 +323,7 @@ window.SITE = {
       items: [
         { status: "公開中", title: "THE BONJIN 公式サイト", hook: "企画・文章・デザイン・実装まで。約1週間、サーバー代0円で公開。", meta: "ホームページ / 制作事例あり", url: "works/site.html" },
         { status: "見本", title: "医院ホームページ Before / After", hook: "古い医院サイトを、スマホで見やすく作り直した見本。お知らせはスタッフがGoogleフォームから更新できる。", meta: "ホームページ / 架空の医院で作った見本", url: "https://itoshiyou.github.io/clinic-demo/" },
+        { status: "公開中", title: "大学院生の名刺とプロフィールページ", hook: "ヒアリングから作った名刺と、QRで開くページ。犬と遊べて、裏面の通路は奥へボールを投げられる。", meta: "名刺 × ホームページ / ご依頼の制作物（名前・大学名は架空に変更）", url: "works/card-sample/" },
         { status: "公開中", title: "尾薗圭亮の名刺ページ", hook: "名刺のQRコードから開く、スマホ用のプロフィールページ。", meta: "名刺 × ホームページ", url: "https://itoshiyou.github.io/business-card/index.html" },
         { status: "公開中", title: "page.gitpullpull.me", hook: "活動・研究・連絡先を1ページにまとめたリンク集。", meta: "ホームページ / メンバーのページ", url: "https://page.gitpullpull.me" },
       ],

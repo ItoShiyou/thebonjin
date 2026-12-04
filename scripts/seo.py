@@ -175,11 +175,12 @@ TOOLS_LLMS = f"""
 {TOOLS_LLMS if TOOLS_LISTED else ''}
 ## 実績
 
-トップページの「実績・目録」（{BASE}#products）と同じ内容。公開しているもの12点。
+トップページの「実績・目録」（{BASE}#products）と同じ内容。公開しているもの13点。
 
 ### ホームページ・名刺
 - [THE BONJIN 公式サイト]({BASE}works/site.html)：企画・文章・デザイン・実装まで。約1週間、サーバー代0円で公開（制作事例あり）
 - [医院ホームページ Before / After（見本）](https://itoshiyou.github.io/clinic-demo/)：古い医院サイトをスマホ向けに作り直した見本。架空の医院で作成。お知らせはGoogleフォームから更新できる
+- [大学院生の名刺とプロフィールページ（ご依頼の制作物）]({BASE}works/card-sample/)：ヒアリングから作った名刺と、QRコードで開くスマホ用ページ。名前・大学名は架空に変えて掲載
 - [尾薗圭亮の名刺ページ](https://itoshiyou.github.io/business-card/index.html)：名刺のQRコードから開く、スマホ用のプロフィールページ
 - [page.gitpullpull.me](https://page.gitpullpull.me)：メンバーの活動・研究・連絡先をまとめたリンク集
 

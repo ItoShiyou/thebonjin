@@ -1,0 +1,205 @@
+:root{
+  --cream:#E8E6DA;
+  --ink:#4A4A48;
+  --ink-soft:#66665F;
+  --navy:#122C5E;
+  --line:#FFFFFF;
+  --font-jp:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+  --font-en:"Quicksand","Avenir Next",sans-serif;
+  --font-serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --ease:cubic-bezier(.22,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:var(--font-jp);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+main{display:block;padding-bottom:calc(clamp(28px,6vh,64px) + env(safe-area-inset-bottom))}
+
+/* ================= 表：名刺の表面 ================= */
+.front{min-height:min(76svh,780px);display:flex;align-items:center;position:relative;overflow:hidden;touch-action:manipulation}
+.js .front{touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
+.js .front:active{cursor:grabbing}
+.front-in{position:relative;z-index:1;width:100%;max-width:1040px;margin:0 auto;padding:clamp(80px,13vh,140px) clamp(32px,8vw,96px) clamp(56px,9vh,100px);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(16px,4vw,48px);align-items:end}
+.who{grid-column:1;grid-row:1;position:relative;z-index:2}
+.walk{display:contents}
+.trail{grid-column:1;grid-row:2;position:relative;z-index:2}
+.dog-btn{grid-column:2;grid-row:1 / 3;position:relative;z-index:2}
+
+/* コラージュ（ノートの切れ端・布・ユーカリ・木の板）。控えめに、四隅に添える */
+.collage{position:absolute;inset:0;z-index:0;pointer-events:none}
+.paper{position:absolute;left:-2%;top:-4%;width:min(44%,420px);height:42%;background:#F7F4EC;
+  background-image:linear-gradient(90deg,transparent 15%,rgba(214,120,120,.28) 15%,rgba(214,120,120,.28) calc(15% + 1px),transparent calc(15% + 1px)),repeating-linear-gradient(180deg,transparent 0 17px,rgba(120,160,195,.32) 17px 18px);
+  transform:rotate(-7deg);transform-origin:0 0;
+  clip-path:polygon(0 0,100% 0,100% 40%,97% 46%,99% 52%,94% 58%,96% 66%,90% 70%,92% 78%,84% 80%,82% 88%,74% 86%,70% 94%,61% 90%,56% 97%,47% 92%,40% 99%,32% 93%,24% 98%,17% 92%,9% 97%,0 92%);
+  filter:drop-shadow(0 1px 1px rgba(60,50,30,.10))}
+.cloth{position:absolute;left:-7%;top:44%;width:min(15%,150px);height:80%;background:#474E9A;
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px),repeating-linear-gradient(-45deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px);
+  transform:rotate(-8deg);transform-origin:100% 0;box-shadow:1px 0 2px rgba(0,0,0,.08)}
+.leaves{position:absolute;right:-1%;top:-2%;width:min(30%,300px);height:auto;opacity:.92}
+.wood{position:absolute;right:-6%;bottom:-8%;width:min(40%,420px);height:30%;
+  background-image:repeating-linear-gradient(178deg,rgba(150,108,60,.16) 0 1.5px,transparent 1.5px 7px),repeating-linear-gradient(181deg,rgba(255,255,255,.18) 0 1px,transparent 1px 13px),linear-gradient(180deg,#E7D3AE,#DCC59C);
+  transform:rotate(-2.5deg);box-shadow:0 -1px 3px rgba(60,40,20,.10)}
+
+.org{font-size:clamp(14px,1.8vw,19px);font-weight:500;letter-spacing:.06em;color:var(--ink-soft);line-height:1.75}
+.org span{display:block}
+.org span+span{font-size:.92em}
+.name{margin-top:clamp(14px,2.2vw,24px);font-weight:700;font-size:clamp(44px,7.4vw,76px);letter-spacing:.12em;line-height:1.1;color:var(--ink);white-space:nowrap}
+.name span+span{margin-left:.9em}
+.roman{margin-top:clamp(6px,1vw,10px);font-family:var(--font-en);font-weight:400;font-size:clamp(17px,2.6vw,28px);letter-spacing:.2em;color:var(--ink-soft)}
+.rule{margin-top:clamp(18px,2.6vw,26px);margin-left:-10%;display:grid;gap:clamp(10px,1.4vw,14px)}
+.rule i{display:block;height:2px;background:var(--line);border-radius:2px;transform-origin:left center}
+.rule i:last-child{margin-left:-1%}
+.trail{display:block;width:100%;max-width:560px;height:auto;margin-top:clamp(18px,2.6vw,28px);color:var(--line);overflow:visible}
+
+/* 白い針金のような犬（少しだけ影を落とす） */
+.dog-btn{background:none;border:0;padding:0;cursor:pointer;color:var(--line);align-self:end;border-radius:24px;outline-offset:6px}
+.dog-btn:focus-visible{outline:2px solid var(--line)}
+.dog{display:block;width:clamp(180px,27vw,320px);height:auto;overflow:visible;filter:drop-shadow(0 1.5px .8px rgba(70,60,40,.28)) drop-shadow(0 5px 6px rgba(70,60,40,.12))}
+.dog .dog-all{stroke-width:3.2}
+.dog .dog-all,.dog .body,.dog .head,.dog .ear,.dog .tail{transform-box:view-box}
+.dog .dog-all{transform-origin:110px 178px}
+.dog .body{transform-origin:110px 178px}
+.dog .head{transform-origin:96px 80px;transform:rotate(var(--look,0deg));transition:transform .5s var(--ease)}
+.dog .ear{transform-origin:85px 34px}
+.dog .tail{transform-origin:155px 167px}
+
+/* ボール遊び */
+.ball{position:absolute;z-index:3;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #CFCBB8,0 2px 3px rgba(60,50,30,.15);pointer-events:none}
+.ball::after{content:"";position:absolute;inset:3px 7px 3px 3px;border-right:1.5px solid #CFCBB8;border-radius:50%}
+.ball.held{box-shadow:inset 0 0 0 1.5px #CFCBB8,0 0 0 6px rgba(255,255,255,.5)}
+.ball.caught{transition:scale .25s var(--ease),opacity .25s;scale:.3;opacity:0}
+.dog-btn{will-change:transform}
+.dog-btn.left .dog{transform:scaleX(-1)}
+.dog-btn.run .dog-all{animation:gallop .28s ease-in-out infinite!important}
+.dog-btn.run .tail{animation:wag-fast .5s ease-in-out infinite!important}
+.dog-btn.happy .dog-all{animation:hop .7s var(--ease)!important}
+.dog-btn.happy .tail{animation:wag-fast .7s ease-in-out!important}
+.dog-btn.sit .dog-all{animation:settle .6s var(--ease)!important}
+.hint{grid-column:1 / 3;grid-row:3;margin-top:clamp(18px,3vh,28px);font-size:12px;letter-spacing:.12em;color:var(--ink-soft);opacity:0;position:relative;z-index:2}
+.js .hint{animation:paw .8s var(--ease) 3.6s forwards}
+.hint.gone{animation:none!important;opacity:0!important}
+html:not(.js) .hint{display:none}
+.h-mouse{display:none}
+@media (hover:hover) and (pointer:fine){.h-mouse{display:inline}.h-touch{display:none}}
+.stamp{position:absolute;z-index:1;width:16px;height:16px;margin:-8px 0 0 -8px;color:var(--line);pointer-events:none;animation:stamp 1.8s var(--ease) forwards}
+.stamp svg{display:block;width:100%;height:100%;fill:currentColor}
+
+/* ================= 裏：名刺の裏面 ================= */
+.back{padding:0 clamp(16px,4vw,40px);perspective:1400px}
+.back-in{width:100%;max-width:1040px;margin:0 auto;background:var(--navy);color:#FFFFFF;border-radius:18px;position:relative;overflow:hidden;isolation:isolate;
+  display:grid;grid-template-columns:62% 38%;min-height:clamp(360px,46vw,560px);
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .7s var(--ease);touch-action:pan-y}
+.back-in.tilting{transition-duration:.18s}
+
+/* 奥へ続く通路（VRの空間のような）。いちばん奥に GitHub への入口 */
+.tunnel{position:relative;border-right:1.5px solid rgba(160,178,210,.55);cursor:pointer;overflow:hidden}
+.tunnel-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.portal{position:absolute;left:0;top:0;width:60px;height:60px;display:grid;place-items:center;background:#F4F6FA;color:var(--navy);border-radius:3px;
+  transform:translate(-50%,-50%);box-shadow:0 0 0 0 rgba(255,255,255,.5);transition:box-shadow .3s,background .3s}
+.portal svg{width:52%;height:52%}
+.portal:hover,.portal:focus-visible{outline:none;box-shadow:0 0 0 5px rgba(255,255,255,.25)}
+.portal.pulse{animation:pulse .9s var(--ease)}
+.toss{position:absolute;z-index:2;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#FFFFFF;pointer-events:none;will-change:transform,opacity}
+
+.meet{display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:clamp(36px,5vw,60px) clamp(16px,3vw,32px) clamp(28px,4vw,44px)}
+.meet-t{font-family:var(--font-serif);font-weight:600;font-size:clamp(24px,3vw,34px);letter-spacing:.06em;line-height:1.4;min-height:1.4em;white-space:nowrap}
+.meet-t .ch{opacity:0;transition:opacity .25s}
+.meet-t .ch.on{opacity:1}
+.caret{display:inline-block;width:.42em;height:.42em;margin-left:.25em;vertical-align:.12em;background:#FFFFFF;clip-path:polygon(0 0,100% 0,50% 100%);opacity:0}
+.meet-t.typing .caret{opacity:1;clip-path:none;width:2px;height:.9em;vertical-align:-.1em;animation:blink .8s steps(1) infinite}
+.meet-t.done .caret{opacity:1;animation:bob 1.2s ease-in-out infinite}
+.dog2{display:block;width:min(78%,230px);height:auto;color:#FFFFFF;margin:clamp(12px,2vw,20px) 0;overflow:visible}
+.dog2 .body2,.dog2 .head2,.dog2 .tail2{transform-box:view-box}
+.dog2 .body2{transform-origin:110px 178px}
+.dog2 .head2{transform-origin:96px 80px;transform:rotate(var(--look2,0deg));transition:transform .6s var(--ease)}
+.dog2 .tail2{transform-origin:155px 167px}
+.gh{font-family:var(--font-serif);font-weight:500;font-size:clamp(14px,1.6vw,18px);letter-spacing:.14em;color:#FFFFFF;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:3px;transition:border-color .25s,opacity .6s var(--ease)}
+.gh:hover,.gh:focus-visible{border-color:#FFFFFF;outline:none}
+
+/* ================= 動き（JSが動いていて、動きを減らす設定でないときだけ） ================= */
+.js .org,.js .name,.js .roman{opacity:0;transform:translateY(10px);animation:rise .9s var(--ease) forwards}
+.js .name{animation-delay:.12s}
+.js .roman{animation-delay:.24s}
+.js .rule i{transform:scaleX(0);animation:draw-x 1s var(--ease) forwards}
+.js .rule i:first-child{animation-delay:.45s}
+.js .rule i:last-child{animation-delay:.6s}
+.js .paper{animation:in-tl 1.3s var(--ease) .05s backwards}
+.js .cloth{animation:in-l 1.4s var(--ease) .2s backwards}
+.js .leaves{transform-origin:100% 0;animation:in-tr 1.5s var(--ease) .3s backwards,sway 7s ease-in-out 2s infinite}
+.js .wood{animation:in-br 1.4s var(--ease) .45s backwards}
+.js .trail use{opacity:0;animation:paw .45s var(--ease) forwards;animation-delay:calc(.75s + var(--i) * .075s)}
+.js .dog path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s var(--ease) forwards;animation-delay:calc(1.85s + var(--d) * .16s)}
+.js .dog .dog-all{animation:settle .7s var(--ease) 2.7s backwards}
+.js .dog .body{animation:breathe 3.6s ease-in-out 3.4s infinite}
+.js .dog .ear{animation:flick 7s ease-in-out 4.5s infinite}
+.js .dog .tail{animation:wag 4.8s ease-in-out 3.2s infinite}
+.js .dog2 .body2{animation:breathe 4s ease-in-out infinite}
+.js .dog2 .tail2{animation:wag 5.6s ease-in-out 1s infinite}
+.dog2.excited .tail2{animation:wag-fast .9s ease-in-out!important}
+.js .gh.wait{opacity:0}
+
+.dog-btn.pet .dog-all{animation:hop .7s var(--ease)}
+.dog-btn.pet .ear{animation:flick-fast .7s ease-in-out}
+.dog-btn.pet .tail{animation:wag-fast .9s ease-in-out}
+
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes draw-x{to{transform:scaleX(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes paw{from{opacity:0}to{opacity:1}}
+@keyframes settle{0%{transform:translateY(-8px)}55%{transform:translateY(1.5px) scaleY(.97)}100%{transform:none}}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.018)}}
+@keyframes flick{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(9deg)}94%{transform:rotate(-3deg)}97%{transform:rotate(5deg)}}
+@keyframes flick-fast{0%,100%{transform:rotate(0)}30%{transform:rotate(12deg)}60%{transform:rotate(-4deg)}}
+@keyframes wag{0%,82%,100%{transform:rotate(0)}86%{transform:rotate(-12deg)}90%{transform:rotate(8deg)}94%{transform:rotate(-10deg)}97%{transform:rotate(4deg)}}
+@keyframes wag-fast{0%,100%{transform:rotate(0)}15%{transform:rotate(-16deg)}30%{transform:rotate(12deg)}45%{transform:rotate(-16deg)}60%{transform:rotate(12deg)}75%{transform:rotate(-10deg)}}
+@keyframes hop{0%,100%{transform:translateY(0)}35%{transform:translateY(-10px)}60%{transform:translateY(0)}78%{transform:translateY(-3px)}}
+@keyframes gallop{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-3deg)}}
+@keyframes stamp{0%{opacity:0;transform:scale(.6) rotate(var(--r))}12%{opacity:.95;transform:scale(1) rotate(var(--r))}70%{opacity:.8}100%{opacity:0;transform:scale(1) rotate(var(--r))}}
+@keyframes blink{50%{opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@keyframes in-tl{from{translate:-30% -60%;opacity:0}to{translate:0 0;opacity:1}}
+@keyframes in-l{from{translate:-120% 8%;opacity:0}to{translate:0 0;opacity:1}}
+@keyframes in-tr{from{translate:30% -40%;rotate:14deg;opacity:0}to{translate:0 0;rotate:0deg;opacity:1}}
+@keyframes in-br{from{translate:40% 70%;opacity:0}to{translate:0 0;opacity:1}}
+@keyframes sway{0%,100%{rotate:0deg}50%{rotate:2.2deg}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}100%{box-shadow:0 0 0 18px rgba(255,255,255,0)}}
+
+/* ================= スマホ ================= */
+@media (max-width:640px){
+  .front{min-height:0}
+  .front-in{padding:118px 24px 40px;grid-template-columns:minmax(0,1fr) auto;row-gap:8px}
+  .who{grid-column:1 / 3}
+  .org{font-size:13.5px;letter-spacing:.04em}
+  .name{font-size:clamp(40px,12.5vw,54px);margin-top:12px}
+  .roman{font-size:17px}
+  .rule{margin-top:18px;margin-left:-24px}
+  .trail{grid-column:1 / 3;grid-row:2;width:74%;max-width:none;margin-top:30px;align-self:end;justify-self:start;margin-bottom:4px}
+  .dog-btn{grid-column:2;grid-row:2;margin-right:-6px;z-index:3}
+  .dog{width:40vw;max-width:180px}
+  .paper{width:62%;height:120px;top:-10px;left:-6%}
+  .cloth{left:-17%;top:70%;width:22%;height:50%}
+  .hint{margin-left:6%}
+  .leaves{width:38%;right:-3%;top:-6px}
+  .wood{width:58%;height:22%;right:-10%;bottom:-4%}
+  .back{padding:0 14px}
+  .back-in{grid-template-columns:1fr;grid-template-rows:auto auto;border-radius:14px;min-height:0}
+  .tunnel{height:62vw;max-height:300px;border-right:0;border-bottom:1.5px solid rgba(160,178,210,.5)}
+  .portal{width:46px;height:46px}
+  .meet{padding:30px 20px 30px}
+  .dog2{width:min(48%,170px)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .js .paper,.js .cloth,.js .leaves,.js .wood{animation:none!important}
+  .js .org,.js .name,.js .roman,.js .rule i,.js .dog path,.js .trail use,.js .gh.wait{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}
+  .dog .dog-all,.dog .body,.dog .ear,.dog .tail,.dog .head,.dog2 *{animation:none!important;transition:none!important}
+  .back-in{transform:none!important}
+  .meet-t .ch{opacity:1}
+}
+
+/* 見本の表示（制作事例として載せるときだけ） */
+.sample-bar{position:absolute;z-index:20;top:12px;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),760px);display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 16px;border-radius:999px;background:rgba(250,248,242,.92);box-shadow:0 1px 0 rgba(0,0,0,.05),0 4px 14px rgba(60,50,30,.08);font-size:12px;line-height:1.6;color:var(--ink-soft);text-decoration:none;backdrop-filter:blur(6px)}
+.sample-bar b{font-weight:700;color:#FFFFFF;background:var(--navy);border-radius:999px;padding:1px 10px;font-size:11px;letter-spacing:.1em}
+.sample-bar span{margin-left:auto;color:var(--navy);font-weight:700;white-space:nowrap}
+.sample-bar:hover span{text-decoration:underline}
+.portal{cursor:default}
+@media (max-width:640px){.sample-bar{border-radius:14px;top:8px;font-size:11px}.front-in{padding-top:150px}}
