@@ -83,7 +83,8 @@ PAGES = {
 # まだどこからもリンクしない（修正が終わったら True にして、sitemap と llms.txt に載せる）
 TOOLS_LISTED = False
 TOOLS = [("photo", "写真に、枠を。"), ("qr", "デザインQR"), ("collage", "写真コラージュ"), ("futatsu", "ふたつの言葉"),
-         ("hanko", "ハンコメーカー"), ("dot", "写真をドット絵に"), ("nenga", "年賀状とカレンダー"), ("text", "テキスト整形")]
+         ("hanko", "ハンコメーカー"), ("dot", "写真をドット絵に"), ("nenga", "年賀状とカレンダー"), ("text", "テキスト整形"),
+         ("ascii", "動画を文字に")]
 def _head(f):
     t = (ROOT / f).read_text(encoding="utf-8")
     return (html.unescape(re.search(r"<title>(.*?)</title>", t, re.S).group(1)),
@@ -98,7 +99,8 @@ PAGES["tools/index.html"] = dict(path="tools/", crumb="BONJIN TOOLS", title=_t, 
     {"@type": "ListItem", "position": i + 1, "url": BASE + f"tools/{k}/", "name": n} for i, (k, n) in enumerate(TOOLS)]}])
 for _k, _n in TOOLS:
     _t, _d = _head(f"tools/{_k}/index.html")
-    PAGES[f"tools/{_k}/index.html"] = dict(path=f"tools/{_k}/", crumb=_n, title=_t, desc=_d, image=BASE + f"tools/og/{_k}.png",
+    _og = f"tools/og/{_k}.png" if (ROOT / f"tools/og/{_k}.png").exists() else "tools/og/tools.png"  # 専用の画像がないツールは一覧の画像
+    PAGES[f"tools/{_k}/index.html"] = dict(path=f"tools/{_k}/", crumb=_n, title=_t, desc=_d, image=BASE + _og,
       extra=(lambda n, d: (lambda u: [_app(n, u, d)]))(_n, _d))
 
 def faq(text):
@@ -154,6 +156,7 @@ TOOLS_LLMS = f"""
 - [写真をドット絵に]({BASE}tools/dot/)
 - [年賀状とカレンダー（2027年 未年、祝日入り）]({BASE}tools/nenga/)
 - [テキスト整形（全角半角・空白・改行・ひらがなカタカナ）]({BASE}tools/text/)
+- [動画を文字に（MP4をASCIIアートの動画に。白黒・カラー）]({BASE}tools/ascii/)
 """
 (ROOT / "llms.txt").write_text(f"""# THE BONJIN（ザ・ボンジン）
 
