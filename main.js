@@ -102,9 +102,16 @@
   var ledger = $("#ledger");
   if (ledger) {
     var rowHTML = function (m) {
+      var detailId = "member-detail-" + esc(m.no);
+      var detailStart = '<div class="row-detail" id="' + detailId + '">';
+      var avatar = m.initial ? '<a class="member-avatar" href="' + esc(m.page || "#" + detailId) +
+        '" aria-label="' + esc(m.name) + 'の詳細">' +
+        '<span aria-hidden="true">' + esc(m.initial) + '</span>' +
+        (m.avatar ? '<img src="' + esc(m.avatar) + '" width="56" height="56" alt="">' : "") +
+        '</a>' : '';
       var detail;
       if (m.bio) {
-        detail = '<div class="row-detail"><p>' + esc(m.bio) + "</p>" +
+        detail = detailStart + '<p>' + esc(m.bio) + "</p>" +
           (m.facts.length ? '<ul class="facts">' + m.facts.map(function (f) {
             return '<li><span class="k">' + esc(f[0]) + "</span><span>" + esc(f[1]) + "</span></li>";
           }).join("") + "</ul>" : "") +
@@ -114,16 +121,15 @@
           (m.page ? '<p class="more"><a href="' + esc(m.page) + '">紹介ページ →</a></p>' : "") +
           "</div>";
       } else {
-        detail = '<div class="row-detail"><p class="soon en">Coming soon</p></div>';
+        detail = detailStart + '<p class="soon en">Coming soon</p></div>';
       }
-      return '<div class="row">' +
-        '<button class="row-main" type="button" aria-expanded="false">' +
-        '<span class="row-no en">' + esc(m.no) + "</span>" +
+      return '<div class="row"><div class="member-row-header">' + avatar +
+        '<button class="row-main" type="button" aria-expanded="false" aria-controls="' + detailId + '">' +
         '<span class="row-name">' + esc(m.name) +
         '<span class="reading">' + esc([m.reading, m.tags.join(" / ")].filter(Boolean).join(" — ")) + "</span></span>" +
         '<span class="row-role">' + esc(m.role) + "</span>" +
         '<span class="plus" aria-hidden="true"></span>' +
-        "</button>" + detail + "</div>";
+        "</button></div>" + detail + "</div>";
     };
     /* 中心メンバーは常に表示、サブメンバー（COMING SOON を含む）は開閉できるまとまりにする */
     var mains = S.members.filter(function (m) { return m.group !== "sub"; });
@@ -134,17 +140,40 @@
       (subs.length ? '<details class="ledger-sub"><summary><span>サブメンバー</span>' +
         '<span class="ledger-sub-names">' + esc(subs.map(function (m) { return m.name; }).join(" ／ ")) + "</span>" +
         '<span class="plus" aria-hidden="true"></span></summary>' + subs.map(rowHTML).join("") + "</details>" : "");
+    ledger.dataset.enhanced = "true";
+    var setOpenRow = function (openRow) {
+      ledger.querySelectorAll(".row").forEach(function (row) {
+        var isOpen = row === openRow;
+        row.classList.toggle("open", isOpen);
+        row.querySelector(".row-main").setAttribute("aria-expanded", String(isOpen));
+      });
+    };
+    var openLinkedDetail = function (hash) {
+      if (!/^#member-detail-\d+$/.test(hash)) return;
+      var detail = document.getElementById(hash.slice(1));
+      if (!detail || !ledger.contains(detail)) return;
+      var group = detail.closest(".ledger-sub");
+      if (group) group.open = true;
+      setOpenRow(detail.closest(".row"));
+      return detail;
+    };
     ledger.addEventListener("click", function (e) {
+      var avatar = e.target.closest('.member-avatar[href^="#"]');
+      if (avatar) {
+        openLinkedDetail(avatar.hash);
+        return;
+      }
       var btn = e.target.closest(".row-main");
       if (!btn) return;
       var row = btn.closest(".row");
-      var wasOpen = row.classList.contains("open");
-      ledger.querySelectorAll(".row").forEach(function (r) {
-        r.classList.remove("open");
-        r.querySelector(".row-main").setAttribute("aria-expanded", "false");
-      });
-      if (!wasOpen) { row.classList.add("open"); btn.setAttribute("aria-expanded", "true"); }
+      setOpenRow(row.classList.contains("open") ? null : row);
     });
+    var followMemberHash = function () {
+      var detail = openLinkedDetail(window.location.hash);
+      if (detail) detail.scrollIntoView();
+    };
+    window.addEventListener("hashchange", followMemberHash);
+    followMemberHash();
   }
 
   /* ---------- products ---------- */
