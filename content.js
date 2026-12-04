@@ -380,6 +380,7 @@ window.SITE = {
             ["仕事の依頼・相談", "#services"],
       ["制作事例：このサイトのつくり方", "works/site.html"],
       ["AI業務改善（中小企業向け）", "ai.html"],
+      ["BONJIN TOOLS（無料のツール集）", "tools/"],
       ["作品「九十度」", "art/02-kyujudo/index.html"],
       ["作品「足跡」", "art/03-ashiato/index.html"],
       ["作品「一滴」", "art/01-itteki/index.html"],

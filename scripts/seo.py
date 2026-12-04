@@ -81,7 +81,7 @@ PAGES = {
 
 # ---- BONJIN TOOLS（無料のツール集）：題名と説明は各ページの <title> と description をそのまま使う ----
 # まだどこからもリンクしない（修正が終わったら True にして、sitemap と llms.txt に載せる）
-TOOLS_LISTED = False
+TOOLS_LISTED = True
 TOOLS = [("photo", "写真に、枠を。"), ("qr", "デザインQR"), ("collage", "写真コラージュ"), ("futatsu", "ふたつの言葉"),
          ("hanko", "ハンコメーカー"), ("dot", "写真をドット絵に"), ("nenga", "年賀状とカレンダー"), ("text", "テキスト整形"),
          ("ascii", "動画を文字に")]

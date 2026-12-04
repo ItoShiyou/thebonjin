@@ -20,7 +20,7 @@
 - 年賀状とカレンダー：祝日は `tools/nenga/holidays.js` で計算（振替休日・国民の休日を含む）。
 - 見本写真（`tools/samples/`）は `python3 scripts/tool_samples.py` で計算して描いたもの（実在の写真ではない）。
 - ビルド用スクリプトは `tools/` から `scripts/` に移した（`/tools/` をツール集に使うため）。
-- まだどこからもリンクしていない（直接URLで開ける状態）。各ページの構造化データ（WebApplication）・OGP は `scripts/seo.py` で入れてある。sitemap と llms.txt には、`scripts/seo.py` の `TOOLS_LISTED = True` にしてから実行すると載る。入口ができたら、`content.js` のフッター LINKS にも足す。
+- 公開済み（2026-12-05）：トップのメニュー「ツール」とフッター LINKS から入れる。各ページの構造化データ（WebApplication）・OGP は `scripts/seo.py` で入れてあり、`TOOLS_LISTED = True` で sitemap と llms.txt にも載る。ツールを足したら `scripts/seo.py` の `TOOLS` にも足す（足さないと、再実行したときにツール一覧の構造化データから消える）。
 
 ## v9（2026-11-25 追加：LPの申し込み・相談をフォーム送信に）
 - web.html／student.html／ai.html の申し込み・相談は、メールの下書き（mailto）ではなくフォームから直接送る（`form.js`）。

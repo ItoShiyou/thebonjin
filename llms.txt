@@ -16,6 +16,20 @@
 - アプリ開発・ゲーム開発・システム開発：企画から App Store 公開まで。料金は応相談。
 - Tシャツ制作：準備中。
 
+## BONJIN TOOLS（無料のツール集）
+
+[BONJIN TOOLS](https://itoshiyou.github.io/thebonjin/tools/)：登録なし・広告なし・無料。写真や文字はブラウザの中だけで処理し、外に送らない。
+
+- [写真に、枠を。（ポラロイド・フィルム・日付入りの写真フレーム）](https://itoshiyou.github.io/thebonjin/tools/photo/)
+- [デザインQR（色・点の形・真ん中の絵文字やロゴ、Wi-Fi対応）](https://itoshiyou.github.io/thebonjin/tools/qr/)
+- [写真コラージュ（2〜9枚を1枚に）](https://itoshiyou.github.io/thebonjin/tools/collage/)
+- [ふたつの言葉（角度で読みが変わる文字の動画）](https://itoshiyou.github.io/thebonjin/tools/futatsu/)
+- [ハンコメーカー（丸印・角印・小判・日付印、透明PNG）](https://itoshiyou.github.io/thebonjin/tools/hanko/)
+- [写真をドット絵に](https://itoshiyou.github.io/thebonjin/tools/dot/)
+- [年賀状とカレンダー（2027年 未年、祝日入り）](https://itoshiyou.github.io/thebonjin/tools/nenga/)
+- [テキスト整形（全角半角・空白・改行・ひらがなカタカナ）](https://itoshiyou.github.io/thebonjin/tools/text/)
+- [動画を文字に（MP4をASCIIアートの動画に。白黒・カラー）](https://itoshiyou.github.io/thebonjin/tools/ascii/)
+
 ## 実績
 
 トップページの「実績・目録」（https://itoshiyou.github.io/thebonjin/#products）と同じ内容。公開しているもの13点。
