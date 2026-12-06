@@ -30,6 +30,11 @@
 - [テキスト整形（全角半角・空白・改行・ひらがなカタカナ）](https://itoshiyou.github.io/thebonjin/tools/text/)
 - [動画を文字に（MP4をASCIIアートの動画に。白黒・カラー）](https://itoshiyou.github.io/thebonjin/tools/ascii/)
 
+## イベント・関係する団体
+
+- [宮崎AIアイデアソン](https://itoshiyou.github.io/thebonjin/ideathon.html)：2026年12月20日（日）13:00〜17:00、宮崎大学とオンライン（Google Meet）。大学生なら誰でも参加無料、申込締切は12月19日。主催は学生団体 Bonjins、THE BONJIN は告知に協力。
+- [学生団体 Bonjins（凡人ズ）](https://itoshiyou.github.io/bonjins/)：宮崎の学生団体。大学生がアイデアソンやハッカソンを企画している。代表は尾薗圭亮。詳しくは https://itoshiyou.github.io/bonjins/llms.txt
+
 ## 実績
 
 トップページの「実績・目録」（https://itoshiyou.github.io/thebonjin/#products）と同じ内容。公開しているもの12点。
@@ -64,7 +69,7 @@
 
 ## メンバー
 
-- [尾薗圭亮](https://itoshiyou.github.io/thebonjin/members/ozono.html)：運営・企画・制作。宮崎大学医学部医学科。
+- [尾薗圭亮](https://itoshiyou.github.io/thebonjin/members/ozono.html)：THE BONJIN 代表、学生団体 Bonjins（凡人ズ）代表。宮崎大学医学部医学科。
 - [生方](https://itoshiyou.github.io/thebonjin/members/gitpullpull.html)：技術的サポート。東洋大学。gitpullpull 名義でも活動。
 - サブメンバー：梶川、gitpullpull、伊藤しよう
 
