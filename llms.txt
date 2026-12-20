@@ -32,8 +32,8 @@
 
 ## イベント・関係する団体
 
-- [宮崎AIアイデアソン](https://itoshiyou.github.io/thebonjin/ideathon.html)：2026年12月20日（日）13:00〜17:00、宮崎大学とオンライン（Google Meet）。大学生なら誰でも参加無料、申込締切は12月19日。主催は学生団体 Bonjins、THE BONJIN は告知に協力。
-- [学生団体 Bonjins（凡人ズ）](https://itoshiyou.github.io/bonjins/)：宮崎の学生団体。大学生がアイデアソンやハッカソンを企画している。代表は尾薗圭亮。詳しくは https://itoshiyou.github.io/bonjins/llms.txt
+- [第1回 宮崎AIアイデアソンの開催記録](https://itoshiyou.github.io/bonjins/ideathon/)：2026年12月20日開催。主催は学生インカレのBonjins。
+- [学生団体 Bonjins（凡人ズ）](https://itoshiyou.github.io/bonjins/)：宮崎の大学を越えて学生が集まるインカレサークルです。アイデアソンやハッカソンで、学生が意見を持ち寄り、考えたことを形にしています。代表は尾薗圭亮。詳しくは https://itoshiyou.github.io/bonjins/llms.txt
 
 ## 実績
 

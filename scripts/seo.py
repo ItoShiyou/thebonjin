@@ -7,7 +7,7 @@ ORG_ID = BASE + "#org"
 JP = {"@type": "Country", "name": "日本"}
 BONJINS = "https://itoshiyou.github.io/bonjins/"  # 学生団体 Bonjins（凡人ズ）のサイト（別リポジトリ ItoShiyou/bonjins）
 BONJINS_ORG = {"@type": "Organization", "@id": BONJINS + "#org", "name": "Bonjins", "alternateName": ["凡人ズ", "ボンジンズ"], "url": BONJINS,
-  "description": "宮崎の学生団体。大学生がアイデアソンやハッカソンを企画している。", "sameAs": ["https://www.instagram.com/gakuseidantai.bonjins/"]}
+  "description": "宮崎の大学を越えて学生が集まるインカレサークルです。アイデアソンやハッカソンで、学生が意見を持ち寄り、考えたことを形にしています。", "sameAs": ["https://www.instagram.com/gakuseidantai.bonjins/"]}
 ORG = {
   "@type": "Organization", "@id": ORG_ID, "name": "THE BONJIN", "alternateName": ["ザ・ボンジン", "凡人"],
   "url": BASE, "logo": BASE + "assets/logo.jpg", "contactPoint": {"@type": "ContactPoint", "contactType": "仕事の依頼・相談", "url": BASE + "web.html#contact", "areaServed": "JP", "availableLanguage": "ja"},
@@ -19,7 +19,7 @@ ORG = {
 }
 OZONO = {"@type": "Person", "@id": BASE + "members/ozono.html#person", "name": "尾薗圭亮", "image": BASE + "assets/ozono-hedgehog.jpg", "alternateName": "OZONO KEITO",
   "jobTitle": "THE Bonjin代表・学生団体 Bonjins（凡人ズ）代表", "memberOf": [{"@id": ORG_ID}, {"@id": BONJINS + "#org"}], "affiliation": {"@type": "CollegeOrUniversity", "name": "宮崎大学 医学部医学科"},
-  "alumniOf": {"@type": "CollegeOrUniversity", "name": "電気通信大学"}, "worksFor": {"@id": ORG_ID},
+  "worksFor": {"@id": ORG_ID},
   "sameAs": ["https://x.com/itoushiyou", "https://www.instagram.com/keito_ozono/", "https://github.com/itoshiyou", "https://note.com/kohs2021"]}
 UBU = {"@type": "Person", "@id": BASE + "members/gitpullpull.html#person", "name": "生方", "alternateName": "gitpullpull",
   "jobTitle": "技術的サポート", "affiliation": {"@type": "CollegeOrUniversity", "name": "東洋大学"}, "worksFor": {"@id": ORG_ID},
@@ -41,7 +41,7 @@ PAGES = {
  "index.html": dict(path="", crumb=None,
    title="THE BONJIN｜宮崎の学生開発集団 — 名刺・ホームページ・アプリ制作（全国オンライン対応）",
    desc="宮崎の学生開発集団 THE BONJIN。名刺×ホームページ（税込7,500円・学割4,980円）、ホームページ制作、中小企業のAI業務改善、iPhoneアプリ・ゲーム開発。全国どこからでもオンラインで相談できます。",
-   extra=lambda u: [ORG, OZONO, UBU, {"@type": "WebSite", "@id": BASE + "#website", "url": BASE, "name": "THE BONJIN", "inLanguage": "ja", "publisher": {"@id": ORG_ID}},
+   extra=lambda u: [ORG, BONJINS_ORG, OZONO, UBU, {"@type": "WebSite", "@id": BASE + "#website", "url": BASE, "name": "THE BONJIN", "inLanguage": "ja", "publisher": {"@id": ORG_ID}},
      {"@type": "OfferCatalog", "name": "THE BONJIN の事業", "itemListElement": [
        {"@type": "Offer", "itemOffered": {"@id": BASE + "web.html#service"}, "price": "7500", "priceCurrency": "JPY"},
        {"@type": "Offer", "itemOffered": {"@id": BASE + "student.html#service"}, "price": "4980", "priceCurrency": "JPY"},
@@ -76,19 +76,6 @@ PAGES = {
    title="尾薗圭亮（宮崎大学医学部）— THE BONJIN",
    desc="尾薗圭亮（OZONO KEITO）。宮崎大学医学部医学科。THE BONJIN 代表、学生団体 Bonjins（凡人ズ）代表。App Store に自作アプリ6本を公開中。",
    extra=lambda u: [dict(OZONO, url=u), BONJINS_ORG]),
- "ideathon.html": dict(path="ideathon.html", crumb="宮崎AIアイデアソン",
-   title="宮崎AIアイデアソン 2026年12月20日（日）｜大学生・参加無料・宮崎大学＋オンライン",
-   desc="大学生が社会・企業の課題を考え、生成AIを使ったアプリ制作を体験。2026年12月20日（日）13:00〜17:00、宮崎大学とオンライン（Google Meet）で開催。参加無料、主催は学生団体 Bonjins（凡人ズ）。",
-   image=BONJINS + "assets/og-ideathon.jpg",
-   extra=lambda u: [BONJINS_ORG, {"@type": "Event", "@id": BONJINS + "ideathon/#event", "name": "宮崎AIアイデアソン",
-     "description": "大学生が企業から出されたお題に案を考えて発表し、後半は生成AIを使ってアプリを試作するイベント。初心者向け、参加無料。",
-     "startDate": "2026-12-20T13:00:00+09:00", "endDate": "2026-12-20T17:00:00+09:00",
-     "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
-     "location": [{"@type": "Place", "name": "宮崎大学", "address": {"@type": "PostalAddress", "addressLocality": "宮崎市", "addressRegion": "宮崎県", "addressCountry": "JP"}},
-                  {"@type": "VirtualLocation", "name": "Google Meet", "url": BONJINS + "ideathon/"}],
-     "image": [BONJINS + "assets/og-ideathon.jpg"], "isAccessibleForFree": True, "inLanguage": "ja",
-     "organizer": {"@id": BONJINS + "#org"}, "contributor": {"@id": ORG_ID}, "url": BONJINS + "ideathon/", "sameAs": u,
-     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY", "availability": "https://schema.org/InStock", "url": BONJINS + "ideathon/#join", "validThrough": "2026-12-19T23:59:00+09:00"}}]),
  "members/gitpullpull.html": dict(path="members/gitpullpull.html", crumb="生方（gitpullpull）",
    title="生方（gitpullpull）— THE BONJIN",
    desc="生方（東洋大学）。gitpullpull 名義で活動する ML Engineer。小型LLMの推論効率化「D-CoT」で人工知能学会 全国大会優秀賞（2026・単著）。THE BONJIN では技術的サポートを担当。",
@@ -141,7 +128,9 @@ for f, d in PAGES.items():
     s = re.sub(r"<title>.*?</title>", "<title>" + e(d["title"], False) + "</title>", s, count=1, flags=re.S)
     s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="' + e(d["desc"]) + '">', s, count=1)
     s = re.sub(r"\n[ \t]*<link rel=\"canonical\"[^>]*>", "", s)
-    s = s.replace('<meta property="og:type"', '<link rel="canonical" href="' + url + '">\n<meta property="og:type"', 1)
+    canonical = '<link rel="canonical" href="' + url + '">\n'
+    anchor = '<meta property="og:type"' if '<meta property="og:type"' in s else '</head>'
+    s = s.replace(anchor, canonical + anchor, 1)
     s = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="' + e(d["title"]) + '">', s, count=1)
     s = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="' + e(d["desc"]) + '">', s, count=1)
     s = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="' + url + '">', s, count=1)
@@ -152,11 +141,9 @@ for f, d in PAGES.items():
     print(f, "faq:", len(q))
 
 # ---- robots.txt / sitemap.xml / llms.txt ----
-import datetime
-today = datetime.date.today().isoformat()
-pri = {"ideathon.html": "0.8", "": "1.0", "web.html": "0.9", "student.html": "0.9", "ai.html": "0.9", "works/site.html": "0.8", "apps.html": "0.6", "tools/": "0.8"}
+pri = {"": "1.0", "web.html": "0.9", "student.html": "0.9", "ai.html": "0.9", "works/site.html": "0.8", "apps.html": "0.6", "tools/": "0.8"}
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-    f"  <url><loc>{BASE + d['path']}</loc><lastmod>{today}</lastmod><priority>{pri.get(d['path'], '0.7' if d['path'].startswith('tools/') else '0.5')}</priority></url>\n" for d in PAGES.values() if TOOLS_LISTED or not d['path'].startswith('tools/')) + "</urlset>\n", encoding="utf-8")
+    f"  <url><loc>{BASE + d['path']}</loc><priority>{pri.get(d['path'], '0.7' if d['path'].startswith('tools/') else '0.5')}</priority></url>\n" for d in PAGES.values() if TOOLS_LISTED or not d['path'].startswith('tools/')) + "</urlset>\n", encoding="utf-8")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /shots/\n\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
 # llms.txt は手で直したら、ここも同じ内容にそろえる（実行のたびにこの文面で上書きされる）
 TOOLS_LLMS = f"""
@@ -194,8 +181,8 @@ TOOLS_LLMS = f"""
 {TOOLS_LLMS if TOOLS_LISTED else ''}
 ## イベント・関係する団体
 
-- [宮崎AIアイデアソン]({BASE}ideathon.html)：2026年12月20日（日）13:00〜17:00、宮崎大学とオンライン（Google Meet）。大学生なら誰でも参加無料、申込締切は12月19日。主催は学生団体 Bonjins、THE BONJIN は告知に協力。
-- [学生団体 Bonjins（凡人ズ）]({BONJINS})：宮崎の学生団体。大学生がアイデアソンやハッカソンを企画している。代表は尾薗圭亮。詳しくは {BONJINS}llms.txt
+- [第1回 宮崎AIアイデアソンの開催記録]({BONJINS}ideathon/)：2026年12月20日開催。主催は学生インカレのBonjins。
+- [学生団体 Bonjins（凡人ズ）]({BONJINS})：宮崎の大学を越えて学生が集まるインカレサークルです。アイデアソンやハッカソンで、学生が意見を持ち寄り、考えたことを形にしています。代表は尾薗圭亮。詳しくは {BONJINS}llms.txt
 
 ## 実績
 
