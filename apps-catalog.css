@@ -1,0 +1,14 @@
+/* App catalog and detail pages, aligned with the site's paper palette. */
+.app-topic-nav{display:flex;flex-wrap:wrap;gap:.55rem;list-style:none;padding:0;margin:1.5rem 0 2.5rem}.app-topic-nav a{display:inline-block;border:1px solid var(--line);padding:.45rem .85rem;border-radius:3px;background:var(--paper-3);text-decoration:none}
+.app-group{margin:2.6rem 0 1.2rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+.app-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1.25rem}
+.app-card{border:1px solid var(--line);padding:1.25rem;background:var(--paper-3);display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.app-card .cat-icon{max-width:56px;max-height:56px;border-radius:12px;object-fit:contain}
+.app-card .app-meta{font-size:.85rem;color:var(--ink-soft)}
+.app-card h3{font-size:1.25rem;line-height:1.5}.app-card p{font-size:.95rem}
+.app-buttons{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:auto;padding-top:.45rem}
+.app-button{display:inline-flex;align-items:center;justify-content:center;padding:.55rem .9rem;background:var(--ink);color:var(--paper-3);border:1px solid var(--ink);border-radius:2px;text-decoration:none}.app-button:hover,.app-button:focus-visible{background:var(--accent);color:white}.app-button.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+.app-detail-main{max-width:900px;margin:2.5rem auto 4rem;background:var(--paper-3);padding:clamp(1.25rem,4vw,3.2rem);border:1px solid var(--line)}
+.app-detail-main h1{font-size:clamp(1.8rem,5vw,3.1rem);overflow-wrap:anywhere}.app-detail-main h2{font-size:1.3rem;margin:1.8rem 0 .5rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+.app-detail-main ul{padding-left:1.4rem}.app-detail-main .app-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:.75rem;margin:1.2rem 0}.app-facts div{border:1px solid var(--line);padding:.7rem 1rem}.app-facts dt{font-size:.8rem;color:var(--ink-soft)}.app-facts dd{margin:0;font-weight:600}.app-detail-main .app-faq dt{font-weight:700;margin-top:.65rem}.app-detail-main .app-faq dd{margin-left:0}.app-source{font-size:.82rem;color:var(--ink-soft);margin-top:1.5rem}.app-page-nav{font-size:.9rem;margin-top:1.2rem}.app-detail-main .cat-shots{margin:1.2rem 0;max-width:100%;display:flex;flex-wrap:wrap;gap:.6rem}.app-related{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.8rem}
+@media(max-width:640px){.app-detail-main{margin-top:1.5rem}.app-card-grid{grid-template-columns:1fr}.app-detail-main .cat-shots img{max-width:44%;height:auto}.app-buttons{align-items:stretch}.app-button{flex:1 1 120px}}
